@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Our Little World</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:#1c1730;color:#f6ead9;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400}
+button,a{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid #ffd9a0;outline-offset:4px}
+.page{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));transition:opacity 1s,transform 1.4s cubic-bezier(.6,0,.2,1),visibility 1s}
+.off{opacity:0;visibility:hidden;pointer-events:none}
+#intro{justify-content:center;text-align:center;background:radial-gradient(ellipse 60% 40% at 50% 100%,#6b3f55 0,transparent 100%),#1c1730}
+#intro.off{transform:scale(2.6);transform-origin:50% 30%}
+.door{width:min(120px,28vw);aspect-ratio:3/5;border-radius:999px 999px 0 0;background:linear-gradient(#ffe7bd,#e59a6b);box-shadow:0 0 70px 14px #e59a6b55;margin-bottom:36px;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 110px 30px #e59a6b66}}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.05}
+#intro p{margin:16px 0 36px;max-width:30ch;opacity:.8;line-height:1.7}
+.go{background:none;border:1px solid #f6ead977;border-radius:99px;padding:14px 34px;transition:.4s}.go:hover{background:#f6ead9;color:#1c1730}
+#worlds{transform:none;justify-content:safe center}#worlds.off{transform:scale(.9)}
+#worlds h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:28px;outline:0}
+.row{display:flex;gap:clamp(12px,3vw,36px);width:min(1080px,100%);height:min(620px,72vh)}
+.w{position:relative;flex:1;overflow:hidden;border:0;border-radius:999px 999px 8px 8px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px;text-decoration:none;transition:flex .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.w b{font:500 clamp(1.3rem,2.2vw,1.8rem)/1.15 Fraunces,serif;position:relative}
+.w span{font-size:.87rem;line-height:1.6;margin-top:10px;position:relative;opacity:.75;transition:opacity .4s}
+.w i{position:absolute;inset:0;transition:transform 1.2s}
+.c{background:#f0dfc2;color:#4a342c}.u{background:#070b1f;color:#e8ecff}.q{background:#c9b3a0;color:#3b2a28}
+.c i{background:radial-gradient(circle at 50% 0,#ffd58a99,transparent 60%),repeating-linear-gradient(0deg,transparent 0 27px,#a9475218 27px 28px)}
+.c i::after{content:"";position:absolute;left:calc(50% - 50px);top:26%;width:100px;height:100px;border-radius:50%;background:linear-gradient(#a94752 49%,#d4ad69 49% 52%,#fff8ea 52%);box-shadow:inset -10px -12px 22px #0003,0 16px 28px #7a4a2a44;transform:rotate(-14deg)}
+.u canvas{width:100%;height:100%}
+.q i{background:radial-gradient(circle at 50% 36%,#fff3cf 0 9%,#ffd9959c 20%,transparent 46%),linear-gradient(transparent 62%,#e9dccb 62%)}
+@media(hover:hover){.row:hover .w{filter:brightness(.7) saturate(.8)}.row .w:hover{flex:1.45;filter:none}.w:hover i{transform:scale(1.08)}.w:hover span{opacity:1}}
+.back{background:none;border:0;opacity:.65;margin-top:22px;font-size:.85rem}
+#veil{position:fixed;z-index:9;pointer-events:none;opacity:0;transition:all .8s cubic-bezier(.6,0,.2,1)}
+@media(max-width:700px){body{overflow:auto}#worlds{justify-content:flex-start}.row{flex-direction:column;height:auto}.w{flex:none;min-height:250px;border-radius:120px 120px 8px 8px}.c i::after{width:70px;height:70px;left:calc(50% - 35px);top:14%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body>
+<section id="intro" class="page"><div class="door" aria-hidden="true"></div><h1>Our Little World</h1><p>A little place for all the things that make us, us.</p><button class="go" id="enter">Enter our world</button></section>
+<main id="worlds" class="page off"><h2 tabindex="-1">Where shall we go?</h2><div class="row">
+<a class="w c" href="worlds/capsules.html" data-c="#f0dfc2"><i></i><b>12 Capsules of Us</b><span>A little collection of surprises, memories, and things I wanted to share with you.</span></a>
+<a class="w u" href="worlds/universe.html" data-c="#070b1f"><i><canvas></canvas></i><b>Our Little Universe</b><span>Somewhere in the infinite, there’s a little corner that belongs to us.</span></a>
+<a class="w q" href="worlds/comfort.html" data-c="#e9dccb"><i></i><b>A Little Corner of Comfort</b><span>A quiet little place to rest, breathe, and find something comforting whenever you need it.</span></a>
+</div><button class="back" id="again">See the opening again</button></main>
+<div id="veil"></div>
+<script>
+const $=s=>document.querySelector(s),veil=$('#veil');
+function show(){const w=location.hash==='#worlds';$('#intro').classList.toggle('off',w);$('#worlds').classList.toggle('off',!w);if(w){$('#worlds h2').focus({preventScroll:true});stars()}}
+$('#enter').onclick=()=>location.hash='worlds';
+$('#again').onclick=()=>location.hash='';
+addEventListener('hashchange',show);
+document.querySelectorAll('.w').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const r=a.getBoundingClientRect();
+veil.style.cssText=`transition:none;opacity:1;background:${a.dataset.c};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:999px 999px 0 0`;
+veil.offsetWidth;veil.style.cssText=`opacity:1;background:${a.dataset.c};left:0;top:0;width:100%;height:100%;border-radius:0`;
+setTimeout(()=>location.href=a.href,850)});
+addEventListener('pageshow',()=>veil.style.cssText='');
+function stars(){const c=$('canvas'),x=c.getContext('2d'),W=c.width=c.offsetWidth*2,H=c.height=c.offsetHeight*2;
+const g=x.createRadialGradient(W*.6,H*.35,0,W*.6,H*.35,W*.8);g.addColorStop(0,'#5a3f8c99');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<260;i++){x.fillStyle=`rgba(235,240,255,${Math.random()})`;x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()**3*3+.5,0,7);x.fill()}}
+show();
+</script></body></html>

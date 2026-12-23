@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html la<span ...>NO.12 · ガチャ</span>g="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>12 Capsules of Us — A Cozy Christmas Gachapon</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Fraunces, Plus Jakarta Sans, Caveat, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons (vanilla JS) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --cream: #F8F1E7;
+      --ivory: #FFF9F0;
+      --berry: #A94752;
+      --rose: #D99BA6;
+      --sage: #9BAF98;
+      --gold: #D4AD69;
+      --cocoa: #514039;
+      --twilight: #A8B9C9;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--cocoa);
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Subtle cotton paper grain */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    @keyframes globe-shake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-4px) rotate(-1.5deg); }
+      40% { transform: translateX(4px) rotate(1.5deg); }
+      60% { transform: translateX(-3px) rotate(-1deg); }
+      80% { transform: translateX(3px) rotate(1deg); }
+    }
+    .animate-globe-shake { animation: globe-shake 0.45s ease-in-out 2; }
+
+    @keyframes capsule-bounce {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-10px); }
+    }
+    .animate-capsule-bounce { animation: capsule-bounce 0.35s ease-in-out 2; }
+
+    @keyframes chute-drop {
+      0% { transform: translate(-50%, -44px) scale(0.8); opacity: 0; }
+      65% { transform: translate(-50%, 4px) scale(1.03); opacity: 1; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .animate-chute-drop { animation: chute-drop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes card-rise {
+      0% { transform: translateY(24px) scale(0.94); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .animate-card-rise { animation: card-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes stamp-in {
+      0% { transform: scale(2.2) rotate(-22deg); opacity: 0; }
+      70% { transform: scale(0.94) rotate(-10deg); opacity: 0.9; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 0.85; }
+    }
+    .animate-stamp-in { animation: stamp-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes confetti-pop {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); opacity: 0; }
+    }
+    .animate-confetti-pop { animation: confetti-pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow { animation: float-slow 5s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-globe-shake,
+      .animate-capsule-bounce,
+      .animate-chute-drop,
+      .animate-card-rise,
+      .animate-stamp-in,
+      .animate-confetti-pop,
+      .animate-float-slow {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-[100dvh] w-full selection:bg-[#D99BA6]/40">
+  <!-- Cotton paper texture & warm ambient light -->
+  <div aria-hidden="true" class="paper-grain pointer-events-none fixed inset-0 z-0 opacity-[0.38]"></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed top-0 right-0 w-[68vw] h-[55vh] z-0"
+    style="background: radial-gradient(ellipse at top right, rgba(212,173,105,0.2) 0%, rgba(168,185,201,0.12) 45%, transparent 72%);"
+  ></div>
+
+  <!-- Canvas Snowfall -->
+  <canvas id="snow-canvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Delicate top fairy lights -->
+  
+<a href="../index.html#worlds" style="display:inline-block;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#514039;background:#FFF9F0;border:1px solid #E5D8C5;border-radius:99px;padding:6px 14px;text-decoration:none;position:absolute;top:12px;left:12px;z-index:30">Back to our worlds</a><div id="fairy-lights" aria-hidden="true" class="pointer-events-none fixed top-0 inset-x-0 z-10 flex justify-around px-6 opacity-70"></div>
+
+  <!-- ==========================================
+       INTRO SCREEN
+  ========================================== -->
+  <main id="intro-screen" class="relative z-10 min-h-[100dvh] w-full max-w-6xl mx-auto flex flex-col justify-center px-6 sm:px-10 py-12 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="lg:col-span-6 text-left lg:pr-8 border-l-2 border-[#D4AD69]/65 pl-5 sm:pl-7">
+        <div class="flex flex-wrap items-center gap-3 mb-5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#514039]/70">
+          <span>VOL. 01</span>
+          <span class="text-[#D4AD69]">•</span>
+          <span>ED. 12/12</span>
+          <span class="text-[#D4AD69]">•</span>
+          <span class="text-[#A94752] font-semibold">EST. DEC 12</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-6xl font-semibold tracking-tight text-[#A94752] leading-[1.02] mb-4">
+          12 Capsules
+          <span class="block italic font-medium text-[#514039] mt-1">of Us</span>
+        </h1>
+
+        <p class="max-w-md text-[15.5px] sm:text-base leading-relaxed text-[#514039]/85 mb-7">
+          Twelve little surprises, each holding something I want you to know, remember, or look forward to—crafted for our first Christmas together.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button
+            id="btn-begin"
+            type="button"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#A94752] px-8 py-4 text-sm font-semibold tracking-wide text-[#FFF9F0] shadow-lg hover:bg-[#923A44] active:scale-[0.98] transition cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4AD69]/60"
+          >
+            <i data-lucide="gift" class="w-4 h-4"></i>
+            Let’s Begin
+          </button>
+          <span class="font-handwriting text-2xl text-[#514039]/70">For my favorite person</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative flex flex-col items-center justify-center pt-4 lg:pt-0">
+        <div id="intro-machine-slot" class="animate-float-slow"></div>
+        <div aria-hidden="true" class="w-64 sm:w-80 h-px mt-1 bg-gradient-to-r from-transparent via-[#514039]/25 to-transparent"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       MAIN EXPERIENCE
+  ========================================== -->
+  <div id="main-screen" class="hidden relative z-10 min-h-[100dvh] flex flex-col justify-between">
+    <header class="w-full max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-10 pt-5 pb-3 border-b border-[#514039]/10">
+      <button id="btn-back-intro" type="button" class="text-left focus:outline-none cursor-pointer group" aria-label="Back to welcome screen">
+        <span class="block font-display text-lg sm:text-xl font-semibold text-[#A94752] leading-tight group-hover:opacity-85 transition">
+          12 Capsules of Us
+        </span>
+        <span class="block font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#514039]/60">
+          FIRST CHRISTMAS · DEC 12
+        </span>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 rounded-full bg-[#FFF9F0]/90 border border-[#D4AD69]/70 px-3.5 py-1.5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A94752]"></span>
+          <span id="header-count" class="font-mono text-[11px] font-semibold text-[#514039]">0/12 COLLECTED</span>
+        </div>
+
+        <button
+          id="btn-mute"
+          type="button"
+          aria-label="Mute sounds"
+          class="flex items-center justify-center w-11 h-11 rounded-full bg-[#FFF9F0] border border-[#D4AD69]/70 text-[#514039] shadow-sm hover:bg-[#F8F1E7] active:scale-95 transition cursor-pointer"
+        >
+          <i id="mute-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-5 sm:px-10 pt-6 pb-28 lg:pb-14">
+      <div class="lg:col-span-5 text-left order-2 lg:order-1 border-l-2 border-[#D4AD69]/60 pl-5 sm:pl-6">
+        <p id="stage-kicker" class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#514039]/60 mb-2">
+          CAPSULE 01 OF 12
+        </p>
+        <h2 id="stage-heading" class="font-display text-3xl sm:text-4xl font-semibold text-[#514039] leading-[1.1] mb-3">
+          Turn the crank for a surprise.
+        </h2>
+        <p id="stage-desc" class="text-[14.5px] sm:text-[15px] leading-relaxed text-[#514039]/80 mb-5 max-w-sm">
+          Tap the rotary knob on the machine (or the button below) to dispense one of your twelve capsules.
+        </p>
+
+        <!-- 12-Dot Progress Ledger -->
+        <div class="mb-6">
+          <div id="progress-dots" class="flex flex-wrap items-center gap-2 max-w-[260px]"></div>
+          <p id="ledger-summary" class="mt-2 font-mono text-[10px] text-[#514039]/60">
+            0/12 OPENED · 0/5 COUPONS CLAIMED
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="btn-pull-desktop"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full bg-[#A94752] px-6 py-3 text-sm font-semibold text-[#FFF9F0] shadow-md hover:bg-[#923A44] active:scale-95 transition disabled:opacity-60 cursor-pointer"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="btn-pull-label">Turn the Crank</span>
+          </button>
+
+          <button
+            id="btn-collection-desktop"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full bg-[#FFF9F0] border border-[#D4AD69] px-5 py-3 text-sm font-semibold text-[#514039] shadow-sm hover:bg-[#F8F1E7] active:scale-95 transition cursor-pointer"
+          >
+            <i data-lucide="gift" class="w-4 h-4 text-[#A94752]"></i>
+            <span class="collection-label">My Collection · 0/12</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col items-center justify-center">
+        <div id="main-machine-slot"></div>
+        <div aria-hidden="true" class="w-[75%] max-w-md h-px mt-1 bg-gradient-to-r from-transparent via-[#514039]/25 to-transparent"></div>
+      </div>
+    </main>
+
+    <!-- Mobile floating collection button -->
+    <div class="lg:hidden fixed bottom-5 inset-x-0 z-30 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
+      <button
+        id="btn-collection-mobile"
+        type="button"
+        class="inline-flex items-center gap-2.5 rounded-full bg-[#FFF9F0]/95 backdrop-blur-md border border-[#D4AD69] px-6 py-3.5 text-sm font-semibold text-[#514039] shadow-xl hover:bg-[#FFF9F0] active:scale-95 transition cursor-pointer"
+      >
+        <i data-lucide="gift" class="w-4 h-4 text-[#A94752]"></i>
+        <span class="collection-label">My Collection · 0/12</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PENDING CAPSULE CRACK-OPEN OVERLAY
+  ========================================== -->
+  <div id="pending-overlay" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-[#514039]/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Open your capsule">
+    <div class="relative flex flex-col items-center">
+      <div id="sparkle-container" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible z-20"></div>
+      <button id="btn-crack" type="button" class="relative w-36 h-36 sm:w-44 sm:h-44 focus:outline-none cursor-pointer group" aria-label="Tap to open capsule">
+        <div id="capsule-top" class="absolute inset-x-0 top-0 h-1/2 rounded-t-full border-2 border-[#514039]/25 transition-all duration-500 ease-out shadow-xl group-hover:-translate-y-1">
+          <div class="absolute top-3 left-6 w-12 h-5 rounded-full bg-white/45 -rotate-12"></div>
+        </div>
+        <div id="capsule-bottom" class="absolute inset-x-0 bottom-0 h-1/2 rounded-b-full border-2 border-[#514039]/25 transition-all duration-500 ease-out shadow-xl group-hover:translate-y-1"></div>
+        <div id="capsule-seam-badge" class="absolute inset-0 flex items-center justify-center">
+          <div class="w-11 h-11 rounded-full bg-[#FFF9F0] border-2 border-[#D4AD69] shadow-md flex items-center justify-center font-mono text-xs font-bold text-[#A94752]"></div>
+        </div>
+      </button>
+      <p id="pending-label" class="mt-7 font-handwriting text-3xl text-[#FFF9F0] drop-shadow">Tap to open!</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ACTIVE CARD MODAL
+  ========================================== -->
+  <div id="card-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#514039]/55 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="capsule-card-title">
+    <div id="card-modal-inner" class="relative w-full max-w-md my-auto animate-card-rise">
+      <button id="btn-close-card" type="button" aria-label="Close card" class="absolute -top-3 -right-3 z-30 flex items-center justify-center w-11 h-11 rounded-full bg-[#FFF9F0] border border-[#D4AD69] text-[#514039] shadow-lg hover:bg-[#F8F1E7] transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="card-content"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       COLLECTION DRAWER
+  ========================================== -->
+  <div id="collection-drawer" class="hidden fixed inset-0 z-40 flex items-end justify-center bg-[#514039]/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="My Capsule Collection">
+    <div id="collection-panel" class="w-full max-w-2xl max-h-[82dvh] rounded-t-3xl bg-[#FFF9F0]/95 backdrop-blur-md border-t-2 border-[#D4AD69] shadow-2xl flex flex-col overflow-hidden animate-card-rise">
+      <div class="pt-3 pb-3 px-5 border-b border-[#514039]/10">
+        <div class="mx-auto w-12 h-1.5 rounded-full bg-[#514039]/20 mb-3"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-2xl font-semibold text-[#514039]">My Collection</h2>
+            <p id="drawer-subtitle" class="font-mono text-xs text-[#514039]/65">0 of 12 capsules unlocked</p>
+          </div>
+          <button id="btn-close-collection" type="button" aria-label="Close collection drawer" class="flex items-center justify-center w-10 h-10 rounded-full bg-[#F8F1E7] text-[#514039] hover:bg-[#EDE2D2] transition cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="collection-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+
+      <div class="px-5 py-3.5 border-t border-[#514039]/10 bg-[#F8F1E7]/60 flex items-center justify-between">
+        <span class="font-mono text-[11px] text-[#514039]/60">Dec 12 · First Christmas</span>
+        <button id="btn-open-reset" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#A94752]/85 hover:text-[#A94752] transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       RESET CONFIRMATION MODAL
+  ========================================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-5 bg-[#514039]/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title">
+    <div id="reset-panel" class="w-full max-w-sm rounded-2xl bg-[#FFF9F0] border border-[#D4AD69] p-6 shadow-2xl text-center animate-card-rise">
+      <div class="mx-auto w-12 h-12 rounded-full bg-[#A94752]/15 flex items-center justify-center text-[#A94752] mb-3">
+        <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+      </div>
+      <h3 id="reset-dialog-title" class="font-display text-xl font-semibold text-[#514039] mb-2">Reset all progress?</h3>
+      <p class="text-sm text-[#514039]/80 leading-relaxed mb-5">
+        This will erase all unlocked capsules and any redeemed coupon stamps so you can start fresh from 0/12.
+      </p>
+      <div class="flex gap-3">
+        <button id="btn-cancel-reset" type="button" class="flex-1 rounded-xl border border-[#514039]/20 bg-[#F8F1E7] py-2.5 text-sm font-semibold text-[#514039] hover:bg-[#EDE2D2] transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="btn-confirm-reset" type="button" class="flex-1 rounded-xl bg-[#A94752] py-2.5 text-sm font-semibold text-[#FFF9F0] hover:bg-[#923A44] transition cursor-pointer">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. CENTRALIZED CAPSULE DATA
+    // ==========================================
+    const CAPSULES = [
+      { id: 1, number: '01', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'The Way You Smile', caption: 'My favorite view, every single day.', dateLabel: 'Note No. 01 · Little Things', rotation: '-1.5deg', tapeColor: 'rgba(155, 175, 152, 0.55)', icon: 'smile', message: 'There is this tiny pause right before you laugh when your eyes crinkle first and you already know what you’re about to say is funny. Every single time I catch it, my whole day gets lighter. Please never stop smiling like that—it is genuinely my favorite sight in the world.' },
+      { id: 2, number: '02', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'Our Quiet Moments', caption: 'Comfortable silence is a rare magic.', dateLabel: 'Note No. 02 · Little Things', rotation: '1.2deg', tapeColor: 'rgba(212, 173, 105, 0.45)', icon: 'heart', message: 'Some of my favorite memories with you aren’t even big events. They’re the quiet in-betweens—sitting next to each other, scrolling on our phones, sharing silence that never feels heavy. Being with you feels like coming home to a warm cup of tea on a rainy evening.' },
+      { id: 3, number: '03', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'Something Adorable', caption: 'Never lose that sparkle.', dateLabel: 'Note No. 03 · Little Things', rotation: '-1deg', tapeColor: 'rgba(168, 185, 201, 0.55)', icon: 'sparkles', message: 'I love how genuinely excited you get over the little things—a good song playing out of nowhere, a cute dog walking by, or finding the exact snack you were craving. Watching you light up over simple joys makes me fall for you a little more every week.' },
+      { id: 4, number: '04', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'A Little Compliment', caption: 'Reminder: you are doing wonderfully.', dateLabel: 'Note No. 04 · Little Things', rotation: '1.6deg', tapeColor: 'rgba(217, 155, 166, 0.5)', icon: 'star', message: 'You are so much kinder, stronger, and more thoughtful than you give yourself credit for. The way you check in on the people you love and carry yourself with grace doesn’t go unnoticed. I am so endlessly proud to be yours.' },
+      { id: 5, number: '05', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'What I Noticed First', caption: 'Everything just clicked.', dateLabel: 'Note No. 05 · Little Things', rotation: '-1.8deg', tapeColor: 'rgba(155, 175, 152, 0.55)', icon: 'heart', message: 'When we first started talking, I noticed how easy everything felt. Conversations flowed without trying, jokes landed naturally, and somehow I found myself looking forward to every single notification with your name on it. I knew pretty quickly you were special.' },
+      { id: 6, number: '06', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'Never Change This', caption: 'Just as you are, always.', dateLabel: 'Note No. 06 · Little Things', rotation: '1.1deg', tapeColor: 'rgba(212, 173, 105, 0.45)', icon: 'sparkles', message: 'Never change your honesty, your warmth, and the way you love with your whole heart. Whatever this next year brings, I hope you always stay this wonderfully, unmistakably you—and I hope I get to be right beside you for all of it.' },
+      { id: 7, number: '07', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Iced Coffee Delivery', ticketNo: 'NO. 001', dateLabel: 'Redeemable Anytime', icon: 'coffee', message: 'Valid for one surprise or on-demand iced coffee (or matcha!) delivery—your exact order, zero questions asked, delivered with a smile.' },
+      { id: 8, number: '08', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Movie Night — Zero Veto', ticketNo: 'NO. 002', dateLabel: 'Good for 1 Cozy Night', icon: 'film', message: 'Complete control over tonight’s watchlist. No vetoes, no endless scrolling debates—just your pick, cozy blankets, and snacks on me.' },
+      { id: 9, number: '09', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Late-Night Food Run', ticketNo: 'NO. 003', dateLabel: 'Valid After 9:00 PM', icon: 'utensils', message: 'Whenever the late-night cravings hit—fries, ramen, dessert, or drive-thru—cash this in and we’ll make a spontaneous mini adventure out of it.' },
+      { id: 10, number: '10', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Free Back Massage', ticketNo: 'NO. 004', dateLabel: 'No Expiration Date', icon: 'heart', message: 'Redeem for 20 minutes of uninterrupted shoulder and back massage after a stressful day. Calming playlist included upon request.' },
+      { id: 11, number: '11', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'A Surprise Date', ticketNo: 'NO. 005', dateLabel: 'Planned With Love', icon: 'calendar', message: 'One fully planned surprise date from start to finish. All you have to do is show up, hold my hand, and enjoy the day together.' },
+      { id: 12, number: '12', category: 'special', categoryLabel: 'Dec 12 Special', colorTop: '#A94752', colorBottom: '#D4AD69', title: 'Our First Christmas Together', dateLabel: 'December 12 · First Christmas', icon: 'mail', signature: 'With all my heart, always.', message: 'My dearest love,\n\nDecember 12 will always be one of my favorite dates on the calendar—the day "you and me" officially became "us."\n\nSpending our first Christmas together feels a little surreal in the best way. Out of all the people in this big, noisy world, I’m so grateful that our paths crossed and that I get to share the warmth of this season with you.\n\nThank you for your laughter, your patience, your kindness, and all the tiny moments you probably don’t even realize mean so much to me. You’ve turned ordinary days into memories I already know I’ll want to keep forever.\n\nThis little gachapon machine holds twelve small pieces of how I feel about you—some memories, some promises, and a lot of love. Here’s to our first Christmas together, and to all the firsts still waiting for us.\n\nMerry Christmas, my love. Always yours.' }
+    ];
+
+    const GLOBE_SLOTS = [
+      { id: 1, x: 24, y: 74, r: -18 }, { id: 2, x: 40, y: 78, r: 12 }, { id: 3, x: 58, y: 77, r: -25 },
+      { id: 4, x: 75, y: 72, r: 20 },  { id: 5, x: 18, y: 58, r: 30 },  { id: 6, x: 34, y: 60, r: -14 },
+      { id: 7, x: 50, y: 62, r: 16 },  { id: 8, x: 67, y: 59, r: -10 }, { id: 9, x: 80, y: 54, r: 24 },
+      { id: 10, x: 28, y: 44, r: -20 },{ id: 11, x: 62, y: 43, r: 18 },{ id: 12, x: 46, y: 45, r: -8 }
+    ];
+
+    const STORAGE_KEY = 'capsules_of_us_html_v1';
+
+    // ==========================================
+    // 2. WEB AUDIO SOUND ENGINE
+    // ==========================================
+    const soundEngine = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      },
+      tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+        if (this.muted || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch {}
+      },
+      crank() {
+        this.init();
+        this.tone(320, 0.045, 'triangle', 0.09, 0, 140);
+        this.tone(540, 0.035, 'square', 0.03, 0.14, 240);
+        this.tone(360, 0.045, 'triangle', 0.08, 0.28, 160);
+      },
+      rattle() {
+        this.init();
+        [240, 290, 210, 320, 260].forEach((f, i) => this.tone(f, 0.05, 'sine', 0.04, 0.08 * i, f * 0.8));
+      },
+      dispense() {
+        this.init();
+        this.tone(180, 0.14, 'triangle', 0.12, 0, 75);
+      },
+      pop() {
+        this.init();
+        this.tone(280, 0.09, 'sine', 0.11, 0, 680);
+      },
+      sparkle() {
+        this.init();
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.tone(n, 0.35, 'sine', 0.055, i * 0.07));
+      },
+      finalChime() {
+        this.init();
+        [261.63, 329.63, 392, 493.88, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.tone(f, 1.4, 'sine', 0.06, i * 0.12);
+        });
+      }
+    };
+
+    // ==========================================
+    // 3. STATE & PERSISTENCE
+    // ==========================================
+    const state = {
+      screen: 'intro',
+      openedIds: [],
+      redeemedIds: [],
+      isMuted: false,
+      isPulling: false,
+      crankAngle: 0,
+      globeShaking: false,
+      dispensedCapsule: null,
+      pendingCapsule: null,
+      isCracking: false,
+      activeCardId: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.openedIds)) {
+          state.openedIds = [...new Set(parsed.openedIds.filter(id => Number.isInteger(id) && id >= 1 && id <= 12))];
+        }
+        if (Array.isArray(parsed.redeemedIds)) {
+          state.redeemedIds = [...new Set(parsed.redeemedIds.filter(id => Number.isInteger(id) && id >= 7 && id <= 11))];
+        }
+        if (typeof parsed.isMuted === 'boolean') {
+          state.isMuted = parsed.isMuted;
+          soundEngine.muted = parsed.isMuted;
+        }
+      } catch {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          openedIds: state.openedIds,
+          redeemedIds: state.redeemedIds,
+          isMuted: state.isMuted
+        }));
+      } catch {}
+    }
+
+    // ==========================================
+    // 4. MACHINE HTML BUILDER
+    // ==========================================
+    function buildMachineHTML(compact = false) {
+      const remaining = 12 - state.openedIds.length;
+      const isFinalNext = remaining === 1 && !state.openedIds.includes(12);
+      const widthClass = compact ? 'w-[240px] sm:w-[270px]' : 'w-[300px] sm:w-[356px]';
+
+      const capsulesHTML = GLOBE_SLOTS.map(slot => {
+        const cap = CAPSULES.find(c => c.id === slot.id);
+        if (!cap || state.openedIds.includes(cap.id)) return '';
+        const isSecret = cap.id === 12;
+        return `
+          <div class="absolute w-[23%] aspect-square rounded-full ${state.globeShaking ? 'animate-capsule-bounce' : ''}"
+               style="left:${slot.x}%;top:${slot.y}%;transform:translate(-50%,-50%) rotate(${slot.r}deg);box-shadow:${isSecret ? '0 4px 14px rgba(212,173,105,0.85)' : '0 5px 9px rgba(58,44,39,0.26)'};">
+            <div class="relative w-full h-full rounded-full overflow-hidden border border-[#514039]/30">
+              <div class="w-full h-1/2" style="background-color:${cap.colorTop};background-image:radial-gradient(circle at 32% 30%, rgba(255,255,255,0.42) 0%, transparent 58%);"></div>
+              <div class="w-full h-[3px]" style="background:linear-gradient(180deg,rgba(255,249,240,0.95) 0%,rgba(81,64,57,0.28) 55%,rgba(255,249,240,0.75) 100%);"></div>
+              <div class="w-full h-1/2" style="background-color:${cap.colorBottom};"></div>
+              <div class="absolute top-[13%] left-[16%] w-[34%] h-[22%] rounded-full bg-white/75 -rotate-[24deg]"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const dispHTML = state.dispensedCapsule ? `
+        <div class="absolute left-1/2 bottom-1 -translate-x-1/2 w-10 h-10 rounded-full overflow-hidden border border-[#514039]/40 animate-chute-drop shadow-lg">
+          <div class="w-full h-1/2" style="background-color:${state.dispensedCapsule.colorTop};"></div>
+          <div class="w-full h-[2px] bg-[#FFF9F0]"></div>
+          <div class="w-full h-1/2" style="background-color:${state.dispensedCapsule.colorBottom};"></div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="relative mx-auto select-none ${widthClass}">
+          ${(isFinalNext || remaining === 0) ? '<div aria-hidden="true" class="pointer-events-none absolute -inset-8 rounded-full opacity-55 blur-3xl animate-pulse" style="background:radial-gradient(circle,rgba(212,173,105,0.42) 0%,rgba(169,71,82,0.18) 50%,transparent 72%);"></div>' : ''}
+          <div aria-hidden="true" class="absolute -bottom-3.5 left-1/2 -translate-x-1/2 w-[88%] h-7 rounded-[100%] blur-[10px]" style="background:rgba(81,64,57,0.24);"></div>
+          <div class="relative flex flex-col items-center">
+            <div class="relative z-20 -mb-3.5 flex flex-col items-center">
+              <div class="w-7 h-3 rounded-t-full border border-[#8B6A2B]" style="background:linear-gradient(90deg,#A9823C 0%,#F2DCAA 35%,#D4AD69 65%,#8B6A2B 100%);"></div>
+              <div class="w-24 sm:w-28 h-2 rounded-t-sm border-x border-t border-[#8B6A2B]" style="background:repeating-linear-gradient(90deg,#A9823C 0px,#E8CA8C 2px,#8B6A2B 4px);"></div>
+              <div class="w-28 sm:w-32 h-5 rounded-t-[18px] border-2 border-[#7E3139] flex items-center justify-between px-3" style="background:linear-gradient(90deg,#8F3842 0%,#BD5B66 28%,#A94752 65%,#7E3139 100%);">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E8CA8C]"></span>
+                <span class="font-mono text-[8px] tracking-[0.2em] text-[#FFF9F0]/80">DEC·12</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E8CA8C]"></span>
+              </div>
+            </div>
+            <div class="relative z-10 w-[88%] aspect-square rounded-[47%_47%_41%_41%] overflow-hidden border-[3.5px] border-[#C9A15A] ${state.globeShaking ? 'animate-globe-shake' : ''}" style="background:radial-gradient(circle at 28% 22%,rgba(255,255,255,0.78) 0%,rgba(168,185,201,0.16) 48%,rgba(81,64,57,0.14) 100%);box-shadow:inset 0 14px 28px rgba(255,255,255,0.7),inset 0 -22px 34px rgba(58,44,39,0.22),0 14px 28px rgba(58,44,39,0.16);">
+              ${capsulesHTML}
+              ${remaining === 0 ? '<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4"><p class="font-handwriting text-xl text-[#514039]">All 12 collected</p></div>' : ''}
+              <div aria-hidden="true" class="pointer-events-none absolute top-[8%] left-[11%] w-[24%] h-[44%] rounded-full bg-white/48 blur-[1.5px] -rotate-[22deg]"></div>
+            </div>
+            <div class="relative z-20 -mt-3.5 w-[82%] h-5 rounded-full border-2 border-[#8B6A2B]" style="background:linear-gradient(90deg,#9C7735 0%,#F2DCAA 26%,#D4AD69 52%,#A9823C 82%,#7D5D24 100%);"></div>
+            <div class="relative z-10 -mt-2 w-[93%] rounded-t-[22px] rounded-b-[26px] border-[3px] border-[#7A2F37] px-4 pt-4 pb-5" style="background:linear-gradient(100deg,#8F3842 0%,#B8545F 22%,#A94752 62%,#86333C 100%);box-shadow:inset 0 2px 0 rgba(255,249,240,0.32),0 20px 38px rgba(58,44,39,0.26);">
+              <div class="mx-auto mb-3.5 flex items-center justify-between rounded-lg bg-[#FFF9F0] px-3 py-1.5 border border-[#C9A15A]">
+                <span class="font-mono text-[9.5px] font-semibold tracking-[0.14em] text-[#514039]/85">NO.12 </span>
+                <span class="rounded bg-[#3A2C27] px-2 py-0.5 font-mono text-[10.5px] font-bold tracking-wider text-[#F2DCAA]">${String(remaining).padStart(2, '0')}/12</span>
+              </div>
+              <div class="relative mx-auto flex flex-col items-center justify-center rounded-2xl border-2 border-[#8B6A2B] py-4 px-3" style="background:linear-gradient(145deg,#F3DFB4 0%,#D4AD69 45%,#AE863E 100%);">
+                <button type="button" ${compact || state.isPulling || remaining === 0 ? 'disabled' : ''} data-action="pull" aria-label="Turn crank" class="relative flex items-center justify-center rounded-full border-[3px] border-[#7D5D24] bg-[#FFF9F0] transition-transform duration-500 ${compact ? 'w-14 h-14' : 'w-20 h-20 cursor-pointer hover:scale-[1.03] active:scale-95'} disabled:opacity-85" style="transform:rotate(${state.crankAngle}deg);">
+                  <div class="w-[90%] h-[22px] rounded-full border border-[#7A2F37] flex items-center justify-between px-1.5" style="background:linear-gradient(180deg,#C25E69 0%,#A94752 55%,#84313A 100%);">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#FFF9F0]/75"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#E8CA8C] border border-[#7D5D24]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#FFF9F0]/75"></span>
+                  </div>
+                </button>
+                ${!compact ? `<span class="mt-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#514039]">${remaining === 0 ? 'Collected · 12/12' : isFinalNext ? 'Final Pull · #12' : state.isPulling ? 'Dispensing...' : 'Turn Crank'}</span>` : ''}
+              </div>
+              <div class="mt-4 flex flex-col items-center">
+                <div class="relative w-[72%] h-14 rounded-t-xl rounded-b-2xl border-[2.5px] border-[#C9A15A] overflow-hidden" style="background:linear-gradient(180deg,#2A1F1B 0%,#44352F 85%,#514039 100%);box-shadow:inset 0 10px 16px rgba(0,0,0,0.68);">
+                  ${dispHTML}
+                </div>
+              </div>
+            </div>
+            <div class="-mt-1 w-[97%] h-4 rounded-full border-2 border-[#C9A15A]" style="background:linear-gradient(180deg,#FFF9F0 0%,#E7D8C3 75%,#C9B79E 100%);"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 5. RENDERING
+    // ==========================================
+    function render() {
+      const introEl = document.getElementById('intro-screen');
+      const mainEl = document.getElementById('main-screen');
+      introEl.classList.toggle('hidden', state.screen !== 'intro');
+      mainEl.classList.toggle('hidden', state.screen !== 'main');
+
+      document.getElementById('intro-machine-slot').innerHTML = buildMachineHTML(true);
+      document.getElementById('main-machine-slot').innerHTML = buildMachineHTML(false);
+
+      const count = state.openedIds.length;
+      const allDone = count === 12;
+
+      document.getElementById('header-count').textContent = `${count}/12 COLLECTED`;
+      document.querySelectorAll('.collection-label').forEach(el => {
+        el.textContent = `My Collection · ${count}/12`;
+      });
+      document.getElementById('drawer-subtitle').textContent = `${count} of 12 capsules unlocked`;
+      document.getElementById('ledger-summary').textContent = `${count}/12 OPENED · ${state.redeemedIds.length}/5 COUPONS CLAIMED`;
+
+      document.getElementById('stage-kicker').textContent = allDone ? 'COLLECTION COMPLETE' : count === 11 ? 'FINAL CAPSULE READY' : `CAPSULE ${String(count + 1).padStart(2, '0')} OF 12`;
+      document.getElementById('stage-heading').textContent = allDone ? 'Every memory unlocked.' : count === 11 ? 'The December 12 Special.' : 'Turn the crank for a surprise.';
+      document.getElementById('stage-desc').textContent = allDone ? 'All twelve keepsakes are safely tucked in your collection. Reopen notes or check your claimed coupons anytime.' : count === 11 ? 'You’ve opened the first eleven. Turn the brass crank one last time for the secret crimson capsule.' : 'Tap the rotary knob on the machine (or the button below) to dispense one of your twelve capsules.';
+
+      const pullBtn = document.getElementById('btn-pull-desktop');
+      pullBtn.classList.toggle('hidden', allDone);
+      pullBtn.disabled = state.isPulling || !!state.pendingCapsule || state.activeCardId !== null;
+      document.getElementById('btn-pull-label').textContent = state.isPulling ? 'Dispensing...' : count === 11 ? 'Pull Final (#12)' : 'Turn the Crank';
+
+      // Dots
+      document.getElementById('progress-dots').innerHTML = CAPSULES.map(c => {
+        const unlocked = state.openedIds.includes(c.id);
+        return `<span title="${unlocked ? c.title : 'Capsule #' + c.number}" class="w-4 h-4 rounded-full border transition-all duration-300" style="background-color:${unlocked ? c.colorTop : 'transparent'};border-color:${unlocked ? '#514039' : 'rgba(81,64,57,0.28)'};box-shadow:${unlocked && c.id === 12 ? '0 0 8px rgba(212,173,105,0.9)' : 'none'};"></span>`;
+      }).join('');
+
+      // Collection Grid
+      document.getElementById('collection-grid').innerHTML = CAPSULES.map(cap => {
+        const unlocked = state.openedIds.includes(cap.id);
+        const claimed = state.redeemedIds.includes(cap.id);
+        return `
+          <button type="button" ${unlocked ? `data-open-card="${cap.id}"` : 'disabled'} class="relative flex flex-col items-center justify-center rounded-2xl p-3 text-center border transition ${unlocked ? 'bg-[#F8F1E7] border-[#D4AD69]/70 shadow-sm hover:-translate-y-0.5 cursor-pointer' : 'bg-[#F8F1E7]/50 border-dashed border-[#514039]/20 opacity-70 cursor-default'}">
+            ${unlocked && claimed ? '<span class="absolute top-1.5 right-1.5 rounded bg-[#9BAF98] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#FFF9F0]">CLAIMED</span>' : ''}
+            <div class="w-11 h-11 rounded-full border border-[#514039]/20 flex items-center justify-center mb-2 overflow-hidden relative">
+              ${unlocked ? `<div class="absolute inset-x-0 top-0 h-1/2" style="background:${cap.colorTop}"></div><div class="absolute inset-x-0 bottom-0 h-1/2" style="background:${cap.colorBottom}"></div><i data-lucide="${cap.icon}" class="relative z-10 w-4 h-4 text-[#514039]"></i>` : '<div class="w-full h-full bg-[#514039]/10 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4 text-[#514039]/45"></i></div>'}
+            </div>
+            <span class="font-mono text-[10px] text-[#514039]/60">#${cap.number}</span>
+            <span class="mt-0.5 text-[11px] font-semibold text-[#514039] leading-tight line-clamp-2">${unlocked ? cap.title : cap.id === 12 ? 'Secret' : 'Locked'}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Mute icon
+      const muteIcon = document.getElementById('mute-icon');
+      muteIcon.setAttribute('data-lucide', state.isMuted ? 'volume-x' : 'volume-2');
+
+      lucide.createIcons();
+    }
+
+    function openCardModal(id) {
+      const cap = CAPSULES.find(c => c.id === id);
+      if (!cap) return;
+      state.activeCardId = id;
+      const isRedeemed = state.redeemedIds.includes(id);
+      const container = document.getElementById('card-content');
+
+      if (cap.category === 'little_things') {
+        container.innerHTML = `
+          <div class="relative rounded-2xl bg-[#FFF9F0] p-6 sm:p-7 border border-[#D99BA6]/45 shadow-2xl" style="transform:rotate(${cap.rotation})">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 rounded-sm -rotate-2 shadow-sm" style="background:${cap.tapeColor}"></div>
+            <div class="flex items-center justify-between mb-4 pt-1">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#D99BA6]/20 px-3 py-1 font-mono text-[11px] font-medium text-[#A94752]"><i data-lucide="${cap.icon}" class="w-3.5 h-3.5"></i>${cap.categoryLabel}</span>
+              <span class="font-mono text-xs text-[#514039]/60">#${cap.number}</span>
+            </div>
+            <div class="mb-5 rounded-xl bg-[#F8F1E7] border border-[#514039]/10 p-5 text-center">
+              <p class="font-handwriting text-2xl text-[#A94752]">“${cap.caption}”</p>
+            </div>
+            <h2 id="capsule-card-title" class="font-display text-2xl font-semibold text-[#514039] mb-2.5">${cap.title}</h2>
+            <p class="text-[15px] leading-relaxed text-[#514039]/90 whitespace-pre-line">${cap.message}</p>
+            <div class="mt-6 pt-3 border-t border-dashed border-[#514039]/15 flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#514039]/60">${cap.dateLabel}</span>
+              <button type="button" data-close-card class="rounded-full bg-[#A94752] px-5 py-2 text-xs font-semibold text-[#FFF9F0] cursor-pointer">Keep in Collection</button>
+            </div>
+          </div>
+        `;
+      } else if (cap.category === 'future_firsts') {
+        container.innerHTML = `
+          <div class="relative overflow-hidden rounded-2xl bg-[#FFF9F0] border-2 border-[#D4AD69] shadow-2xl">
+            <div class="px-6 py-4 flex items-center justify-between border-b-2 border-dashed border-[#D4AD69]/70" style="background:linear-gradient(135deg,#F6E6C4 0%,#EDD39E 100%)">
+              <span class="font-mono text-xs font-bold tracking-wider text-[#514039]">${cap.ticketNo}</span>
+              <span class="rounded-full bg-[#FFF9F0]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8B6A2B]">Future Firsts</span>
+            </div>
+            <div class="relative p-6 sm:p-7">
+              <h2 id="capsule-card-title" class="font-display text-2xl font-semibold text-[#514039] mb-1">${cap.title}</h2>
+              <p class="font-mono text-[11px] text-[#514039]/60 mb-4">${cap.dateLabel}</p>
+              <p class="text-[15px] leading-relaxed text-[#514039]/90 mb-6">${cap.message}</p>
+              ${isRedeemed ? '<div class="pointer-events-none absolute right-5 bottom-16 border-4 border-[#A94752] text-[#A94752] font-mono font-black tracking-widest text-xl px-4 py-1 rounded-md opacity-85 -rotate-12 animate-stamp-in bg-[#FFF9F0]/80">CLAIMED</div>' : ''}
+              ${!isRedeemed ? `<button type="button" data-redeem="${cap.id}" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#A94752] px-5 py-3 text-sm font-semibold text-[#FFF9F0] shadow-md hover:bg-[#923A44] cursor-pointer"><i data-lucide="check" class="w-4 h-4"></i>Redeem Coupon</button>` : '<div class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9BAF98]/25 border border-[#9BAF98] px-5 py-3 text-sm font-semibold text-[#425A3F]"><i data-lucide="check" class="w-4 h-4"></i>Coupon Claimed</div>'}
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="relative rounded-2xl bg-[#FFF9F0] border-2 border-[#D4AD69] p-6 sm:p-8 shadow-2xl max-h-[82dvh] overflow-y-auto">
+            <div class="text-center mb-5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#A94752] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FFF9F0]">Secret Rare · Dec 12</span>
+              <h2 id="capsule-card-title" class="font-display text-2xl sm:text-3xl font-semibold text-[#A94752] mt-3">${cap.title}</h2>
+              <p class="font-mono text-xs text-[#514039]/60 mt-1">${cap.dateLabel}</p>
+            </div>
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-[#D4AD69] to-transparent mb-5"></div>
+            <div class="text-[15px] leading-relaxed text-[#514039] whitespace-pre-line">${cap.message}</div>
+            <div class="mt-6 pt-4 border-t border-dashed border-[#D4AD69]/70 flex items-center justify-between">
+              <p class="font-handwriting text-2xl text-[#A94752]">${cap.signature}</p>
+              <button type="button" data-close-card class="rounded-full bg-[#A94752] px-5 py-2.5 text-xs font-semibold text-[#FFF9F0] cursor-pointer">Close Letter</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('card-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function handlePull() {
+      if (state.isPulling || state.pendingCapsule || state.activeCardId !== null) return;
+      const remainingRegular = CAPSULES.filter(c => c.id !== 12 && !state.openedIds.includes(c.id));
+      const chosen = remainingRegular.length > 0
+        ? remainingRegular[Math.floor(Math.random() * remainingRegular.length)]
+        : (!state.openedIds.includes(12) ? CAPSULES.find(c => c.id === 12) : null);
+      if (!chosen) return;
+
+      state.isPulling = true;
+      state.crankAngle += 360;
+      state.globeShaking = true;
+      soundEngine.crank();
+      render();
+
+      setTimeout(() => soundEngine.rattle(), 260);
+      setTimeout(() => {
+        state.globeShaking = false;
+        state.dispensedCapsule = chosen;
+        soundEngine.dispense();
+        render();
+      }, 820);
+      setTimeout(() => {
+        state.dispensedCapsule = null;
+        state.pendingCapsule = chosen;
+        state.isPulling = false;
+        render();
+
+        const overlay = document.getElementById('pending-overlay');
+        document.getElementById('capsule-top').style.backgroundColor = chosen.colorTop;
+        document.getElementById('capsule-bottom').style.backgroundColor = chosen.colorBottom;
+        document.getElementById('capsule-seam-badge').firstElementChild.textContent = chosen.id === 12 ? '★' : `#${chosen.number}`;
+        document.getElementById('pending-label').textContent = chosen.id === 12 ? 'A special Dec 12 surprise — tap to open!' : 'Tap to open!';
+        overlay.classList.remove('hidden');
+      }, 1350);
+    }
+
+    // ==========================================
+    // 6. EVENTS & INITIALIZATION
+    // ==========================================
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-action="pull"]')) return handlePull();
+      const openCardBtn = e.target.closest('[data-open-card]');
+      if (openCardBtn) return openCardModal(Number(openCardBtn.dataset.openCard));
+      if (e.target.closest('[data-close-card]')) {
+        state.activeCardId = null;
+        document.getElementById('card-modal').classList.add('hidden');
+        return;
+      }
+      const redeemBtn = e.target.closest('[data-redeem]');
+      if (redeemBtn) {
+        const id = Number(redeemBtn.dataset.redeem);
+        if (!state.redeemedIds.includes(id)) {
+          state.redeemedIds.push(id);
+          saveState();
+          soundEngine.sparkle();
+          render();
+          openCardModal(id);
+        }
+      }
+    });
+
+    document.getElementById('btn-begin').addEventListener('click', () => {
+      soundEngine.init();
+      soundEngine.sparkle();
+      state.screen = 'main';
+      render();
+    });
+
+    document.getElementById('btn-back-intro').addEventListener('click', () => {
+      state.screen = 'intro';
+      render();
+    });
+
+    document.getElementById('btn-mute').addEventListener('click', () => {
+      soundEngine.init();
+      state.isMuted = !state.isMuted;
+      soundEngine.muted = state.isMuted;
+      saveState();
+      render();
+    });
+
+    document.getElementById('btn-pull-desktop').addEventListener('click', handlePull);
+
+    const openDrawer = () => document.getElementById('collection-drawer').classList.remove('hidden');
+    const closeDrawer = () => document.getElementById('collection-drawer').classList.add('hidden');
+    document.getElementById('btn-collection-desktop').addEventListener('click', openDrawer);
+    document.getElementById('btn-collection-mobile').addEventListener('click', openDrawer);
+    document.getElementById('btn-close-collection').addEventListener('click', closeDrawer);
+    document.getElementById('collection-drawer').addEventListener('click', e => {
+      if (e.target.id === 'collection-drawer') closeDrawer();
+    });
+
+    document.getElementById('btn-close-card').addEventListener('click', () => {
+      state.activeCardId = null;
+      document.getElementById('card-modal').classList.add('hidden');
+    });
+    document.getElementById('card-modal').addEventListener('click', e => {
+      if (e.target.id === 'card-modal') {
+        state.activeCardId = null;
+        document.getElementById('card-modal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('btn-crack').addEventListener('click', () => {
+      const cap = state.pendingCapsule;
+      if (!cap || state.isCracking) return;
+      state.isCracking = true;
+      soundEngine.pop();
+      if (cap.id === 12) soundEngine.finalChime();
+      else setTimeout(() => soundEngine.sparkle(), 140);
+
+      // Sparkles
+      const sc = document.getElementById('sparkle-container');
+      const count = cap.id === 12 ? 32 : 14;
+      const colors = ['#A94752', '#D4AD69', '#FFF9F0', '#D99BA6', '#9BAF98'];
+      sc.innerHTML = Array.from({ length: count }, (_, i) => {
+        const angle = (i / count) * Math.PI * 2;
+        const dist = 70 + Math.random() * 80;
+        return `<span class="absolute animate-confetti-pop rounded-full" style="width:8px;height:8px;background:${colors[i % colors.length]};--tx:${Math.cos(angle) * dist}px;--ty:${Math.sin(angle) * dist - 20}px;--rot:${Math.random() * 360}deg;"></span>`;
+      }).join('');
+
+      document.getElementById('capsule-top').classList.add('-translate-y-10', '-rotate-12', 'opacity-0');
+      document.getElementById('capsule-bottom').classList.add('translate-y-10', 'rotate-12', 'opacity-0');
+      document.getElementById('capsule-seam-badge').classList.add('opacity-0');
+
+      if (!state.openedIds.includes(cap.id)) {
+        state.openedIds.push(cap.id);
+        saveState();
+      }
+
+      setTimeout(() => {
+        document.getElementById('pending-overlay').classList.add('hidden');
+        document.getElementById('capsule-top').classList.remove('-translate-y-10', '-rotate-12', 'opacity-0');
+        document.getElementById('capsule-bottom').classList.remove('translate-y-10', 'rotate-12', 'opacity-0');
+        document.getElementById('capsule-seam-badge').classList.remove('opacity-0');
+        document.getElementById('sparkle-container').innerHTML = '';
+        state.pendingCapsule = null;
+        state.isCracking = false;
+        render();
+        openCardModal(cap.id);
+      }, 650);
+    });
+
+    document.getElementById('btn-open-reset').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('hidden'));
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => document.getElementById('reset-modal').classList.add('hidden'));
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state.openedIds = [];
+      state.redeemedIds = [];
+      state.activeCardId = null;
+      saveState();
+      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('card-modal').classList.add('hidden');
+      closeDrawer();
+      render();
+    });
+
+    // Fairy lights
+    document.getElementById('fairy-lights').innerHTML = [0, 1, 2, 3, 4, 5].map(i => `
+      <div class="flex flex-col items-center">
+        <div class="w-px h-3 bg-[#514039]/25"></div>
+        <div class="w-2 h-2 rounded-full animate-pulse" style="background:${i % 2 === 0 ? '#D4AD69' : '#FFF9F0'};animation-delay:${i * 0.35}s"></div>
+      </div>
+    `).join('');
+
+    // Canvas Snowfall
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const count = prefersReduced ? 16 : w < 640 ? 32 : 56;
+      const flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1,
+        speedY: Math.random() * 0.65 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.4,
+        opacity: Math.random() * 0.5 + 0.25,
+        wobble: Math.random() * Math.PI * 2
+      }));
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 242, ${f.opacity})`;
+          ctx.fill();
+          if (!prefersReduced) {
+            f.wobble += 0.012;
+            f.y += f.speedY;
+            f.x += f.speedX + Math.sin(f.wobble) * 0.25;
+            if (f.y > h + 10) f.y = -10;
+            if (f.x > w + 10) f.x = -10;
+            if (f.x < -10) f.x = w + 10;
+          }
+        }
+        if (!prefersReduced) requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    loadState();
+    render();
+  </script>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:99999;pointer-events:none;background:#f0dfc2;animation:olw 1.1s ease forwards"></div><style>@keyframes olw{to{opacity:0;visibility:hidden}}</style>
+</body>
+</html>

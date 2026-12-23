@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Corner of Comfort</title>
+
+  <!-- Fonts: Fraunces (display), Plus Jakarta Sans (body), Caveat (handwritten annotations) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Namespaced design tokens & paper-grain stationery styling */
+    .comfort-root {
+      --comfort-cream: #F8F1E7;
+      --comfort-ivory: #FFF9F0;
+      --comfort-rule: #E5D8C5;
+      --comfort-berry: #A94752;
+      --comfort-rose: #D99BA6;
+      --comfort-sage: #9BAF98;
+      --comfort-gold: #D4AD69;
+      --comfort-cocoa: #514039;
+      --comfort-sheet-shadow: 0 18px 40px -24px rgba(81, 64, 57, 0.24), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--comfort-cream);
+      color: var(--comfort-cocoa);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle SVG paper-grain overlay */
+    .comfort-root::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    .comfort-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .comfort-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .comfort-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .stationery-sheet {
+      background-color: var(--comfort-ivory);
+      border: 1px solid var(--comfort-rule);
+      border-radius: 6px;
+      box-shadow: var(--comfort-sheet-shadow);
+    }
+
+    /* Vintage letter keepsake styling */
+    .keepsake-letter {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.85), transparent 48%),
+        radial-gradient(circle at 88% 92%, rgba(212, 173, 105, 0.12), transparent 52%),
+        linear-gradient(180deg, #FFFDF9 0%, #FAF3E8 100%);
+      border: 1px solid #E2D3BE;
+      border-radius: 4px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 14px 30px -22px rgba(81, 64, 57, 0.34),
+        0 4px 10px -6px rgba(81, 64, 57, 0.12);
+    }
+
+    .keepsake-letter::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(81, 64, 57, 0.14);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      height: 20px;
+      width: 78px;
+      border-left: 1px dotted rgba(81, 64, 57, 0.25);
+      border-right: 1px dotted rgba(81, 64, 57, 0.25);
+      box-shadow: 0 2px 6px rgba(81, 64, 57, 0.12);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes keepsakeReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) rotate(-0.65deg) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+    }
+
+    .keepsake-reveal {
+      animation: keepsakeReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28); }
+      75% { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+
+    .heart-pop {
+      animation: heartPop 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .comfort-btn {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: transform 140ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      cursor: pointer;
+    }
+
+    .comfort-btn:active {
+      transform: translateY(1px);
+    }
+
+    .comfort-breath-circle {
+      will-change: transform, opacity;
+      transition: transform var(--phase-duration, 4000ms) cubic-bezier(0.42, 0, 0.25, 1),
+                  opacity var(--phase-duration, 4000ms) cubic-bezier(0.42, 0, 0.25, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .comfort-breath-circle {
+        transition: opacity 250ms ease;
+        transform: scale(1) !important;
+      }
+      .keepsake-reveal,
+      .heart-pop {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="comfort-root">
+    <div class="comfort-content max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <!-- Header -->
+      <header class="pt-9 pb-7 sm:pt-12 sm:pb-9 border-b border-[#E5D8C5]">
+<a href="../index.html#worlds" style="display:inline-block;font:500 13px 'Plus Jakarta Sans',sans-serif;color:#514039;background:#FFF9F0;border:1px solid #E5D8C5;border-radius:99px;padding:6px 14px;text-decoration:none;margin-bottom:18px">Back to our worlds</a>
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#514039]/65 mb-2.5">
+              <span class="comfort-hand text-lg normal-case tracking-normal text-[#A94752]">
+                desk edition
+              </span>
+              <span aria-hidden="true" class="text-[#E5D8C5]">/</span>
+              <span>Two Quiet Pages</span>
+            </div>
+            <h1 class="comfort-display text-3xl sm:text-4xl lg:text-[2.75rem] font-normal tracking-tight text-[#514039] leading-[1.1]">
+              A Little Corner of Comfort
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-[#514039]/78 leading-relaxed max-w-xl">
+              A little something for the days when you need a smile, a familiar favorite, or just a
+              moment for yourself.
+            </p>
+          </div>
+
+          <button
+            id="open-favorites-btn"
+            type="button"
+            class="comfort-btn self-start sm:self-auto px-4 bg-[#FFF9F0] border border-[#E5D8C5] text-[#514039] hover:border-[#A94752]/50 text-sm shrink-0"
+            aria-label="Open saved notes"
+          >
+            <svg id="header-bookmark-icon" class="w-4 h-4 text-[#A94752]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+            <span>Saved Notes</span>
+            <span id="favorites-count-badge" class="ml-1 px-2 py-0.5 text-xs bg-[#F8F1E7] border border-[#E5D8C5] text-[#514039]">
+              0
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main two-column editorial layout -->
+      <main class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Note & Poem Puller -->
+        <div class="lg:col-span-8">
+          <section
+            aria-labelledby="note-puller-heading"
+            class="stationery-sheet p-5 sm:p-8 lg:p-9 flex flex-col gap-6"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-[#A94752]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                  <path d="M16 8 2 22" />
+                  <path d="M17.5 15H9" />
+                </svg>
+                <h2
+                  id="note-puller-heading"
+                  class="comfort-display text-2xl font-normal text-[#514039]"
+                >
+                  Note &amp; Poem Puller
+                </h2>
+              </div>
+
+              <div id="deck-progress" class="flex items-center gap-2.5 text-xs text-[#514039]/65 tabular-nums">
+                <span class="comfort-hand text-base text-[#514039]/75">keepsake box</span>
+                <span aria-hidden="true">·</span>
+                <span id="deck-progress-text">1/12 · cycle 1</span>
+              </div>
+            </div>
+
+            <!-- Category filter tabs -->
+            <div
+              id="filter-tabs"
+              class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1"
+              role="tablist"
+              aria-label="Filter notes by mood or form"
+            ></div>
+
+            <!-- Keepsake letter card -->
+            <div id="keepsake-container"></div>
+
+            <!-- Manual clipboard fallback -->
+            <div id="manual-copy-box" class="hidden p-3.5 rounded-sm bg-[#F8F1E7] border border-[#A94752]/40 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-[#A94752] font-medium">
+                  Clipboard unavailable — copy manually:
+                </span>
+                <button
+                  id="dismiss-manual-copy-btn"
+                  type="button"
+                  class="text-[#514039]/70 hover:text-[#514039]"
+                >
+                  Dismiss
+                </button>
+              </div>
+              <textarea
+                id="manual-copy-textarea"
+                readonly
+                rows="3"
+                class="w-full bg-[#FFF9F0] border border-[#E5D8C5] p-2 text-xs font-mono text-[#514039]"
+              ></textarea>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="next-note-btn"
+                  type="button"
+                  class="comfort-btn px-6 bg-[#8C3741] text-[#FFF9F0] hover:bg-[#762C35] shadow-sm text-sm tracking-wide"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                  </svg>
+                  <span>Give me another</span>
+                </button>
+
+                <button
+                  id="favorite-note-btn"
+                  type="button"
+                  aria-pressed="false"
+                  class="comfort-btn px-3.5 text-sm border bg-[#FFF9F0] border-[#E5D8C5] text-[#514039] hover:border-[#A94752]/40"
+                >
+                  <span id="favorite-heart-wrap" class="inline-flex">
+                    <svg id="favorite-heart-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                    </svg>
+                  </span>
+                  <span id="favorite-btn-label">Save to Favorites</span>
+                </button>
+
+                <button
+                  id="copy-note-btn"
+                  type="button"
+                  class="comfort-btn px-3.5 text-sm border bg-[#FFF9F0] border-[#E5D8C5] text-[#514039] hover:border-[#514039]/40"
+                >
+                  <svg id="copy-note-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span id="copy-btn-label">Copy Note</span>
+                </button>
+              </div>
+
+              <button
+                id="view-in-saved-btn"
+                type="button"
+                class="hidden text-xs text-[#A94752] hover:underline py-2"
+              >
+                View in Saved Notes
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Breathing Timer -->
+        <div class="lg:col-span-4 lg:sticky lg:top-8">
+          <section
+            aria-labelledby="breathing-timer-heading"
+            class="stationery-sheet p-6 sm:p-7 flex flex-col justify-between gap-5"
+          >
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-[#E5D8C5]">
+              <div>
+                <span class="comfort-hand text-lg text-[#3F553D] block leading-none mb-1">
+                  quiet companion
+                </span>
+                <h2
+                  id="breathing-timer-heading"
+                  class="comfort-display text-2xl font-normal text-[#514039]"
+                >
+                  Breathing Timer
+                </h2>
+                <p id="breath-subtitle" class="text-xs text-[#514039]/65 mt-1">
+                  Unrushed exhale
+                </p>
+              </div>
+
+              <button
+                id="mute-toggle-btn"
+                type="button"
+                aria-pressed="false"
+                aria-label="Unmute gentle chimes"
+                class="comfort-btn bg-[#F8F1E7] border border-[#E5D8C5] text-[#514039] hover:border-[#9BAF98]"
+              >
+                <svg id="mute-icon" class="w-4 h-4 text-[#514039]/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                  <line x1="22" x2="16" y1="9" y2="15" />
+                  <line x1="16" x2="22" y1="9" y2="15" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Pattern selector -->
+            <div id="pattern-buttons" class="grid grid-cols-2 gap-2" role="group" aria-label="Breathing pattern"></div>
+
+            <!-- Animated breathing circle -->
+            <div class="relative flex items-center justify-center h-48 select-none">
+              <div
+                aria-hidden="true"
+                class="absolute w-36 h-36 rounded-full border border-[#9BAF98]/50"
+              ></div>
+              <div
+                id="breath-circle"
+                class="comfort-breath-circle w-32 h-32 rounded-full bg-[#9BAF98]/32 border border-[#9BAF98]/75 flex flex-col items-center justify-center"
+                style="transform: scale(0.92); opacity: 0.78;"
+              >
+                <span id="breath-phase-label" class="comfort-display text-lg text-[#514039]">
+                  Inhale
+                </span>
+                <span
+                  id="breath-seconds-left"
+                  class="text-2xl font-semibold text-[#514039] tabular-nums mt-0.5"
+                  aria-live="polite"
+                >
+                  4s
+                </span>
+              </div>
+            </div>
+
+            <!-- Session progress -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-[#514039]/70">
+                <span id="breath-cycle-text">Cycle 1 of 4</span>
+                <span id="breath-progress-text" class="tabular-nums">0%</span>
+              </div>
+              <div class="h-1.5 bg-[#F8F1E7] border border-[#E5D8C5] overflow-hidden">
+                <div
+                  id="breath-progress-bar"
+                  class="h-full bg-[#9BAF98] transition-[width] duration-300"
+                  style="width: 0%;"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2.5">
+              <button
+                id="breath-primary-btn"
+                type="button"
+                class="comfort-btn flex-1 px-5 bg-[#514039] text-[#FFF9F0] hover:bg-[#3E302A] text-sm"
+              >
+                <svg id="breath-primary-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 3 20 12 6 21 6 3" />
+                </svg>
+                <span id="breath-primary-label">Start</span>
+              </button>
+
+              <button
+                id="breath-reset-btn"
+                type="button"
+                class="comfort-btn px-4 bg-[#F8F1E7] border border-[#E5D8C5] text-[#514039] hover:border-[#514039]/40 text-sm"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <p id="reduced-motion-note" class="hidden text-[11px] text-[#514039]/65">
+              Reduced motion active: circle scaling is paused while countdown continues.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="mt-12 pt-5 border-t border-[#E5D8C5] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#514039]/60">
+        <span>A Little Corner of Comfort · Stationery Edition</span>
+        <span>Per-mood no-repeat deck &amp; local preferences active</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Saved Notes Drawer -->
+  <div
+    id="favorites-drawer"
+    class="hidden fixed inset-0 z-50 flex justify-end bg-[#514039]/30"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="favorites-drawer-title"
+  >
+    <div class="w-full max-w-md bg-[#FFF9F0] h-full border-l border-[#E5D8C5] flex flex-col">
+      <div class="px-6 py-5 border-b border-[#E5D8C5] flex items-center justify-between">
+        <div>
+          <h2
+            id="favorites-drawer-title"
+            class="comfort-display text-xl font-normal text-[#514039]"
+          >
+            Saved Notes
+          </h2>
+          <p class="text-xs text-[#514039]/65 mt-0.5">
+            Kept in local storage on this device
+          </p>
+        </div>
+        <button
+          id="close-favorites-btn"
+          type="button"
+          class="comfort-btn bg-[#F8F1E7] border border-[#E5D8C5] text-[#514039]"
+          aria-label="Close saved notes"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="favorites-list" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+       * 1. DATA & VERSIONED STORAGE KEYS
+       * ==================================================================== */
+
+      const STORAGE_KEYS = {
+        favorites: 'comfort-dashboard:v1:favorites',
+        deck: 'comfort-dashboard:v1:deck',
+        preferences: 'comfort-dashboard:v1:preferences',
+        personalNotes: 'comfort-dashboard:v1:personal-notes',
+      };
+
+      const NOTE_FILTER_TABS = [
+        { id: 'all', label: 'All Sheets', accent: 'cocoa', glyph: '✦' },
+        { id: 'Affectionate Note', label: 'Affectionate', accent: 'rose', glyph: '❀' },
+        { id: 'Little Compliment', label: 'Compliments', accent: 'gold', glyph: '✧' },
+        { id: 'Short Poem', label: 'Poems', accent: 'lavender', glyph: '❦' },
+        { id: 'Gentle Reminder', label: 'Reminders', accent: 'sage', glyph: '◎' },
+        { id: 'Encouraging Message', label: 'Encouraging', accent: 'berry', glyph: '❖' },
+        { id: 'Comforting Words', label: 'Comforting', accent: 'cream', glyph: '☽' },
+      ];
+
+      const NOTES_DATA = [
+        {
+          id: 'note-01',
+          category: 'Affectionate Note',
+          text: 'You do not have to be at full speed to be worth being around. Even on quiet, low-battery days, your presence is enough.',
+          annotation: 'folded in a coat pocket',
+          postmark: 'NO. 01',
+          accent: 'berry',
+        },
+        {
+          id: 'note-02',
+          category: 'Short Poem',
+          text: 'Warm mug on the sill,\nlight is leaning through the glass,\nlet the rush wait out.',
+          annotation: 'sunday morning scrap',
+          postmark: 'VERSE',
+          accent: 'gold',
+        },
+        {
+          id: 'note-03',
+          category: 'Gentle Reminder',
+          text: 'Unclench your jaw, drop your shoulders an inch, and drink a glass of water before deciding what the rest of the day owes you.',
+          annotation: 'a small check-in',
+          postmark: 'PAUSE',
+          accent: 'sage',
+        },
+        {
+          id: 'note-04',
+          category: 'Little Compliment',
+          text: 'You have a rare way of noticing the details other people walk right past—the tone of a voice, the small kindness, the right song.',
+          annotation: 'true as ever',
+          postmark: 'NOTED',
+          accent: 'rose',
+        },
+        {
+          id: 'note-05',
+          category: 'Comforting Words',
+          text: 'A tangled week does not erase everything you have already built. You are allowed to set the heavy thing down for a little while.',
+          annotation: 'keep this nearby',
+          postmark: 'SHELTER',
+          accent: 'sage',
+        },
+        {
+          id: 'note-06',
+          category: 'Encouraging Message',
+          text: 'Doing the smallest honest step today still counts as moving forward. Leave perfection out of the room.',
+          annotation: 'no rush',
+          postmark: 'FORWARD',
+          accent: 'gold',
+        },
+        {
+          id: 'note-07',
+          category: 'Short Poem',
+          text: 'Not every season blooms loud;\nsome roots just deepen\nunderneath the frost.',
+          annotation: 'margin note',
+          postmark: 'VERSE',
+          accent: 'berry',
+        },
+        {
+          id: 'note-08',
+          category: 'Affectionate Note',
+          text: 'If your mind is loud tonight, borrow a calmer rhythm for a few minutes. You do not have to solve tomorrow before bed.',
+          annotation: 'for late hours',
+          postmark: 'DUSK',
+          accent: 'rose',
+        },
+        {
+          id: 'note-09',
+          category: 'Gentle Reminder',
+          text: 'You are allowed to say no to plans that feel like an obligation, and yes to a blanket, a show, or an early night.',
+          annotation: 'permission slip',
+          postmark: 'BOUNDARY',
+          accent: 'sage',
+        },
+        {
+          id: 'note-10',
+          category: 'Little Compliment',
+          text: 'The care you give to the people in your orbit is steady and real—remember to save a slice of it for yourself.',
+          annotation: 'noticed',
+          postmark: 'WARMTH',
+          accent: 'berry',
+        },
+        {
+          id: 'note-11',
+          category: 'Comforting Words',
+          text: 'Half-finished lists and quiet afternoons still belong to a real life. You are not behind.',
+          annotation: 'desk slip',
+          postmark: 'STILL',
+          accent: 'gold',
+        },
+        {
+          id: 'note-12',
+          category: 'Encouraging Message',
+          text: 'You have handled every hard day up to this one with more grace than you give yourself credit for.',
+          annotation: 'seal & keep',
+          postmark: 'STEADY',
+          accent: 'berry',
+        },
+      ];
+
+      const BREATHING_PATTERNS = [
+        {
+          id: '4-4-6',
+          name: '4-4-6 Breathing',
+          subtitle: 'Unrushed exhale',
+          cyclesTarget: 4,
+          phases: [
+            { label: 'Inhale', duration: 4, scale: 1.24, opacity: 0.95 },
+            { label: 'Hold', duration: 4, scale: 1.24, opacity: 0.88 },
+            { label: 'Exhale', duration: 6, scale: 0.78, opacity: 0.62 },
+          ],
+        },
+        {
+          id: 'box',
+          name: 'Box Breathing',
+          subtitle: 'Steady four-part cadence',
+          cyclesTarget: 4,
+          phases: [
+            { label: 'Inhale', duration: 4, scale: 1.24, opacity: 0.95 },
+            { label: 'Hold', duration: 4, scale: 1.24, opacity: 0.88 },
+            { label: 'Exhale', duration: 4, scale: 0.78, opacity: 0.62 },
+            { label: 'Hold', duration: 4, scale: 0.78, opacity: 0.72 },
+          ],
+        },
+      ];
+
+      /* ======================================================================
+       * 2. UTILITIES (storage, clipboard, audio, escaping)
+       * ==================================================================== */
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function readStorage(key, fallback, validator) {
+        try {
+          if (!window.localStorage) return fallback;
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (validator && !validator(parsed)) return fallback;
+          return parsed;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          if (!window.localStorage) return;
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Ignore quota or private-mode errors
+        }
+      }
+
+      function buildShuffledDeck(ids, avoidFirstId) {
+        const copy = ids.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        if (avoidFirstId && copy.length > 1 && copy[0] === avoidFirstId) {
+          const swapIdx = 1 + Math.floor(Math.random() * (copy.length - 1));
+          const tmp = copy[0];
+          copy[0] = copy[swapIdx];
+          copy[swapIdx] = tmp;
+        }
+        return copy;
+      }
+
+      function formatNoteForCopy(note, personalMarginNote) {
+        const parts = ['“' + note.text + '”', '— ' + note.category + ' (' + note.annotation + ')'];
+        if (personalMarginNote && personalMarginNote.trim()) {
+          parts.push('Margin note: ' + personalMarginNote.trim());
+        }
+        return parts.join('\n');
+      }
+
+      async function copyTextWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return { ok: true };
+          } catch {
+            // Fall through to execCommand
+          }
+        }
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) return { ok: true };
+        } catch {
+          // Fall through
+        }
+        return { ok: false };
+      }
+
+      class ComfortChimeAudio {
+        constructor() {
+          this.ctx = null;
+          this.unlocked = false;
+        }
+
+        unlock() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            if (!this.ctx) this.ctx = new AudioCtx();
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            this.unlocked = true;
+            return true;
+          } catch {
+            return false;
+          }
+        }
+
+        playPhaseChime(phaseLabel, muted) {
+          if (muted || !this.unlocked || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const freqMap = { Inhale: 392.0, Hold: 440.0, Exhale: 329.63 };
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freqMap[phaseLabel] || 392.0, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.2);
+          } catch {
+            // Ignore audio errors
+          }
+        }
+      }
+
+      function getAccentStyles(accent) {
+        switch (accent) {
+          case 'berry':
+            return {
+              badge: 'text-[#8C3741] border-[#A94752]/35 bg-[#A94752]/10',
+              seal: 'border-[#A94752]/45 bg-[#A94752]/12 text-[#8C3741]',
+              tape: 'rgba(169, 71, 82, 0.42)',
+              pillActive: 'bg-[#A94752] text-[#FFF9F0] border-[#A94752]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#A94752]/50',
+            };
+          case 'gold':
+            return {
+              badge: 'text-[#765419] border-[#D4AD69]/60 bg-[#D4AD69]/16',
+              seal: 'border-[#C69C53]/55 bg-[#D4AD69]/18 text-[#765419]',
+              tape: 'rgba(212, 173, 105, 0.55)',
+              pillActive: 'bg-[#8A6524] text-[#FFF9F0] border-[#8A6524]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#D4AD69]',
+            };
+          case 'sage':
+            return {
+              badge: 'text-[#3C523A] border-[#9BAF98]/70 bg-[#9BAF98]/20',
+              seal: 'border-[#7E967B]/55 bg-[#9BAF98]/20 text-[#3C523A]',
+              tape: 'rgba(155, 175, 152, 0.55)',
+              pillActive: 'bg-[#4E684C] text-[#FFF9F0] border-[#4E684C]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#9BAF98]',
+            };
+          case 'lavender':
+            return {
+              badge: 'text-[#5A5276] border-[#9D94B8]/55 bg-[#9D94B8]/16',
+              seal: 'border-[#857BA3]/50 bg-[#9D94B8]/18 text-[#5A5276]',
+              tape: 'rgba(157, 148, 184, 0.48)',
+              pillActive: 'bg-[#635982] text-[#FFF9F0] border-[#635982]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#9D94B8]',
+            };
+          case 'cream':
+            return {
+              badge: 'text-[#514039] border-[#514039]/25 bg-[#F8F1E7]',
+              seal: 'border-[#514039]/30 bg-[#F8F1E7] text-[#514039]',
+              tape: 'rgba(229, 216, 197, 0.85)',
+              pillActive: 'bg-[#514039] text-[#FFF9F0] border-[#514039]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#514039]/45',
+            };
+          case 'cocoa':
+            return {
+              badge: 'text-[#514039] border-[#514039]/25 bg-[#514039]/8',
+              seal: 'border-[#514039]/35 bg-[#F8F1E7] text-[#514039]',
+              tape: 'rgba(81, 64, 57, 0.22)',
+              pillActive: 'bg-[#514039] text-[#FFF9F0] border-[#514039]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#514039]/45',
+            };
+          default:
+            return {
+              badge: 'text-[#7C3D49] border-[#D99BA6]/70 bg-[#D99BA6]/20',
+              seal: 'border-[#C6828F]/55 bg-[#D99BA6]/22 text-[#7C3D49]',
+              tape: 'rgba(217, 155, 166, 0.55)',
+              pillActive: 'bg-[#8E4856] text-[#FFF9F0] border-[#8E4856]',
+              pillIdle: 'bg-[#FFF9F0] text-[#514039]/85 border-[#E5D8C5] hover:border-[#D99BA6]',
+            };
+        }
+      }
+
+      /* ======================================================================
+       * 3. APPLICATION STATE
+       * ==================================================================== */
+
+      const validNoteIds = new Set(NOTES_DATA.map((n) => n.id));
+
+      const state = {
+        activeFilter: 'all',
+        favorites: (() => {
+          const saved = readStorage(STORAGE_KEYS.favorites, [], Array.isArray);
+          return [...new Set(saved.filter((id) => typeof id === 'string' && validNoteIds.has(id)))];
+        })(),
+        deckByFilter: readStorage(
+          STORAGE_KEYS.deck,
+          {},
+          (v) => v && typeof v === 'object' && !Array.isArray(v)
+        ),
+        personalNotes: readStorage(
+          STORAGE_KEYS.personalNotes,
+          {},
+          (v) => v && typeof v === 'object' && !Array.isArray(v)
+        ),
+        preferences: readStorage(
+          STORAGE_KEYS.preferences,
+          { muted: true },
+          (v) => v && typeof v === 'object' && typeof v.muted === 'boolean'
+        ),
+        editorOpen: false,
+        revealTick: 0,
+        heartPopTick: 0,
+        reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        audio: new ComfortChimeAudio(),
+        breath: {
+          patternId: BREATHING_PATTERNS[0].id,
+          status: 'idle', // idle | running | paused | completed
+          phaseIndex: 0,
+          cycleIndex: 0,
+          secondsLeft: BREATHING_PATTERNS[0].phases[0].duration,
+          phaseStartMs: null,
+          elapsedBeforePauseMs: 0,
+          intervalId: null,
+        },
+      };
+
+      function getPoolIds(filterId) {
+        if (filterId === 'all') return NOTES_DATA.map((n) => n.id);
+        return NOTES_DATA.filter((n) => n.category === filterId).map((n) => n.id);
+      }
+
+      function ensureDeckState(filterId) {
+        const poolIds = getPoolIds(filterId);
+        const validSet = new Set(poolIds);
+        const existing = state.deckByFilter[filterId];
+        let remaining = Array.isArray(existing && existing.remaining)
+          ? existing.remaining.filter((id) => validSet.has(id))
+          : [];
+        let currentId = existing && validSet.has(existing.currentId) ? existing.currentId : null;
+        const cycleCount = Math.max(1, Number(existing && existing.cycleCount) || 1);
+
+        if (!currentId) {
+          const fresh = buildShuffledDeck(poolIds, null);
+          currentId = fresh.shift();
+          remaining = fresh;
+          state.deckByFilter[filterId] = { remaining, currentId, cycleCount };
+          writeStorage(STORAGE_KEYS.deck, state.deckByFilter);
+        }
+
+        const shownInCycle = Math.min(
+          poolIds.length,
+          Math.max(1, poolIds.length - remaining.length)
+        );
+
+        return {
+          note: NOTES_DATA.find((n) => n.id === currentId) || NOTES_DATA[0],
+          shownInCycle,
+          totalCount: poolIds.length,
+          cycleCount,
+        };
+      }
+
+      function drawNextNote() {
+        const poolIds = getPoolIds(state.activeFilter);
+        const validSet = new Set(poolIds);
+        const existing = state.deckByFilter[state.activeFilter] || {};
+        let queue = Array.isArray(existing.remaining)
+          ? existing.remaining.filter((id) => validSet.has(id))
+          : [];
+        const prevId = validSet.has(existing.currentId) ? existing.currentId : poolIds[0];
+        let nextCycle = Math.max(1, Number(existing.cycleCount) || 1);
+
+        if (queue.length === 0) {
+          queue = buildShuffledDeck(poolIds, prevId);
+          nextCycle += 1;
+        }
+
+        const nextId = queue.shift();
+        state.deckByFilter[state.activeFilter] = {
+          remaining: queue,
+          currentId: nextId,
+          cycleCount: nextCycle,
+        };
+        writeStorage(STORAGE_KEYS.deck, state.deckByFilter);
+
+        state.editorOpen = false;
+        state.revealTick += 1;
+        document.getElementById('manual-copy-box').classList.add('hidden');
+        renderNotePuller();
+      }
+
+      /* ======================================================================
+       * 4. RENDERING: NOTE PULLER & FAVORITES
+       * ==================================================================== */
+
+      function renderFilterTabs() {
+        const container = document.getElementById('filter-tabs');
+        container.innerHTML = NOTE_FILTER_TABS.map((tab) => {
+          const selected = state.activeFilter === tab.id;
+          const accent = getAccentStyles(tab.accent);
+          return (
+            '<button type="button" role="tab" aria-selected="' +
+            selected +
+            '" data-filter="' +
+            escapeHtml(tab.id) +
+            '" class="comfort-btn px-3.5 text-xs border shrink-0 ' +
+            (selected ? accent.pillActive : accent.pillIdle) +
+            '">' +
+            '<span aria-hidden="true" class="text-[11px] opacity-85">' +
+            tab.glyph +
+            '</span>' +
+            '<span>' +
+            escapeHtml(tab.label) +
+            '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeFilter = btn.getAttribute('data-filter');
+            state.editorOpen = false;
+            state.revealTick += 1;
+            document.getElementById('manual-copy-box').classList.add('hidden');
+            renderNotePuller();
+          });
+        });
+      }
+
+      function renderNotePuller() {
+        renderFilterTabs();
+
+        const deckInfo = ensureDeckState(state.activeFilter);
+        const note = deckInfo.note;
+        const accent = getAccentStyles(note.accent);
+        const isFav = state.favorites.includes(note.id);
+        const marginNote = state.personalNotes[note.id] || '';
+
+        document.getElementById('deck-progress-text').textContent =
+          deckInfo.shownInCycle + '/' + deckInfo.totalCount + ' · cycle ' + deckInfo.cycleCount;
+
+        const container = document.getElementById('keepsake-container');
+        container.innerHTML =
+          '<div class="keepsake-letter keepsake-reveal relative px-6 py-8 sm:px-10 sm:py-10">' +
+          '<span aria-hidden="true" class="washi-tape left-7 -rotate-3" style="background-color:' +
+          accent.tape +
+          ';"></span>' +
+          '<span aria-hidden="true" class="washi-tape right-8 rotate-2 hidden sm:block" style="background-color:' +
+          accent.tape +
+          ';"></span>' +
+          '<div class="flex flex-wrap items-center justify-between gap-3 mb-7">' +
+          '<div class="flex items-center gap-2.5">' +
+          '<span class="inline-flex items-center px-3 py-1 rounded-sm text-xs font-medium border ' +
+          accent.badge +
+          '">' +
+          escapeHtml(note.category) +
+          '</span>' +
+          '<span class="text-[11px] tracking-[0.18em] uppercase text-[#514039]/50 tabular-nums">' +
+          escapeHtml(note.postmark) +
+          ' · ' +
+          escapeHtml(note.id.toUpperCase()) +
+          '</span>' +
+          '</div>' +
+          '<span class="comfort-hand text-sm w-11 h-11 rounded-full border flex items-center justify-center -rotate-6 select-none ' +
+          accent.seal +
+          '" aria-hidden="true">seal</span>' +
+          '</div>' +
+          '<blockquote class="comfort-display text-xl sm:text-2xl lg:text-[1.78rem] leading-[1.72] text-[#514039] whitespace-pre-line font-normal max-w-[34rem]">“' +
+          escapeHtml(note.text) +
+          '”</blockquote>' +
+          '<div class="mt-8 pt-5 border-t border-[#E5D8C5]/75 flex flex-wrap items-center justify-between gap-3">' +
+          '<span class="comfort-hand text-2xl text-[#514039]/78">— ' +
+          escapeHtml(note.annotation) +
+          '</span>' +
+          '<button id="toggle-margin-btn" type="button" class="text-xs text-[#514039]/70 hover:text-[#A94752] inline-flex items-center gap-1.5 py-2 px-1.5">' +
+          '<span>' +
+          (marginNote ? 'Edit margin note' : 'Add personal note') +
+          '</span>' +
+          '</button>' +
+          '</div>' +
+          (state.editorOpen || marginNote
+            ? '<div class="mt-4 pt-4 border-t border-dashed border-[#E5D8C5]">' +
+              (state.editorOpen
+                ? '<div class="space-y-2"><label for="margin-textarea" class="block text-[11px] uppercase tracking-[0.14em] text-[#514039]/60">Slip a quiet note into the margin</label><textarea id="margin-textarea" rows="2" maxlength="220" placeholder="Write something just for yourself..." class="w-full rounded-sm bg-[#FFFDF9] border border-[#E2D3BE] px-3.5 py-2.5 comfort-hand text-xl text-[#A94752] focus:outline-none focus:border-[#A94752]">' +
+                  escapeHtml(marginNote) +
+                  '</textarea></div>'
+                : '<p class="comfort-hand text-xl text-[#A94752] flex items-baseline gap-2"><span class="text-xs uppercase tracking-[0.14em] font-sans text-[#514039]/50">Margin</span><span>' +
+                  escapeHtml(marginNote) +
+                  '</span></p>') +
+              '</div>'
+            : '') +
+          '</div>';
+
+        const toggleMarginBtn = document.getElementById('toggle-margin-btn');
+        if (toggleMarginBtn) {
+          toggleMarginBtn.addEventListener('click', () => {
+            state.editorOpen = !state.editorOpen;
+            renderNotePuller();
+            const ta = document.getElementById('margin-textarea');
+            if (ta) ta.focus();
+          });
+        }
+
+        const marginTextarea = document.getElementById('margin-textarea');
+        if (marginTextarea) {
+          marginTextarea.addEventListener('input', (e) => {
+            const val = e.target.value.slice(0, 220);
+            if (!val.trim()) {
+              delete state.personalNotes[note.id];
+            } else {
+              state.personalNotes[note.id] = val;
+            }
+            writeStorage(STORAGE_KEYS.personalNotes, state.personalNotes);
+          });
+        }
+
+        // Update favorite button
+        const favBtn = document.getElementById('favorite-note-btn');
+        const favLabel = document.getElementById('favorite-btn-label');
+        const favIcon = document.getElementById('favorite-heart-icon');
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        favLabel.textContent = isFav ? 'Saved' : 'Save to Favorites';
+        favIcon.setAttribute('fill', isFav ? '#A94752' : 'none');
+        favBtn.className =
+          'comfort-btn px-3.5 text-sm border ' +
+          (isFav
+            ? 'bg-[#A94752]/12 border-[#A94752]/45 text-[#8C3741]'
+            : 'bg-[#FFF9F0] border-[#E5D8C5] text-[#514039] hover:border-[#A94752]/40');
+
+        const viewSavedBtn = document.getElementById('view-in-saved-btn');
+        viewSavedBtn.classList.toggle('hidden', !isFav);
+
+        // Update header badge
+        document.getElementById('favorites-count-badge').textContent = String(state.favorites.length);
+        document
+          .getElementById('header-bookmark-icon')
+          .setAttribute('fill', state.favorites.length > 0 ? '#A94752' : 'none');
+      }
+
+      function renderFavoritesDrawer() {
+        const list = document.getElementById('favorites-list');
+        const favNotes = NOTES_DATA.filter((n) => state.favorites.includes(n.id));
+
+        if (favNotes.length === 0) {
+          list.innerHTML =
+            '<div class="text-center py-12 px-4 rounded-sm bg-[#FCF7EE] border border-dashed border-[#E5D8C5]">' +
+            '<p class="comfort-display text-lg text-[#514039]">No saved notes yet</p>' +
+            '<p class="text-sm text-[#514039]/70 mt-1">Bookmark any sheet to keep it in this folio.</p>' +
+            '</div>';
+          return;
+        }
+
+        list.innerHTML = favNotes
+          .map((note) => {
+            const margin = state.personalNotes[note.id];
+            return (
+              '<article class="p-4 rounded-sm bg-[#FCF7EE] border border-[#E5D8C5] space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-[11px] uppercase tracking-[0.14em] font-medium text-[#A94752]">' +
+              escapeHtml(note.category) +
+              '</span>' +
+              '<button type="button" data-remove-fav="' +
+              escapeHtml(note.id) +
+              '" class="text-xs text-[#514039]/65 hover:text-[#A94752] px-2 py-1">Remove</button>' +
+              '</div>' +
+              '<p class="comfort-display text-base text-[#514039] whitespace-pre-line leading-relaxed">“' +
+              escapeHtml(note.text) +
+              '”</p>' +
+              (margin
+                ? '<p class="comfort-hand text-lg text-[#A94752]">Margin: ' + escapeHtml(margin) + '</p>'
+                : '') +
+              '<p class="comfort-hand text-lg text-[#514039]/65">— ' +
+              escapeHtml(note.annotation) +
+              '</p>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        list.querySelectorAll('[data-remove-fav]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-remove-fav');
+            state.favorites = state.favorites.filter((item) => item !== id);
+            writeStorage(STORAGE_KEYS.favorites, state.favorites);
+            renderFavoritesDrawer();
+            renderNotePuller();
+          });
+        });
+      }
+
+      /* ======================================================================
+       * 5. BREATHING TIMER LOGIC
+       * ==================================================================== */
+
+      function getCurrentPattern() {
+        return (
+          BREATHING_PATTERNS.find((p) => p.id === state.breath.patternId) || BREATHING_PATTERNS[0]
+        );
+      }
+
+      function renderBreathingTimer() {
+        const pattern = getCurrentPattern();
+        const b = state.breath;
+        const phase = pattern.phases[b.phaseIndex] || pattern.phases[0];
+        const locked = b.status === 'running' || b.status === 'paused';
+
+        document.getElementById('breath-subtitle').textContent = pattern.subtitle;
+
+        // Pattern buttons
+        const patContainer = document.getElementById('pattern-buttons');
+        patContainer.innerHTML = BREATHING_PATTERNS.map((p) => {
+          const active = p.id === pattern.id;
+          return (
+            '<button type="button" data-pattern="' +
+            escapeHtml(p.id) +
+            '" ' +
+            (locked ? 'disabled ' : '') +
+            'class="comfort-btn px-3 text-xs border ' +
+            (active
+              ? 'bg-[#9BAF98]/28 border-[#9BAF98] text-[#3F553D] font-semibold'
+              : 'bg-[#F8F1E7] border-[#E5D8C5] text-[#514039]/75') +
+            (locked ? ' opacity-60 cursor-not-allowed' : '') +
+            '">' +
+            escapeHtml(p.name) +
+            '</button>'
+          );
+        }).join('');
+
+        patContainer.querySelectorAll('[data-pattern]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (locked) return;
+            state.breath.patternId = btn.getAttribute('data-pattern');
+            resetBreathingTimer();
+          });
+        });
+
+        // Mute button
+        const muteBtn = document.getElementById('mute-toggle-btn');
+        const muted = state.preferences.muted;
+        muteBtn.setAttribute('aria-pressed', String(!muted));
+        muteBtn.setAttribute('aria-label', muted ? 'Unmute gentle chimes' : 'Mute gentle chimes');
+        document.getElementById('mute-icon').innerHTML = muted
+          ? '<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>'
+          : '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+
+        // Circle
+        const circle = document.getElementById('breath-circle');
+        if (!state.reducedMotion) {
+          circle.style.setProperty('--phase-duration', phase.duration * 1000 + 'ms');
+          if (b.status === 'running' || b.status === 'paused') {
+            circle.style.transform = 'scale(' + phase.scale + ')';
+            circle.style.opacity = String(phase.opacity);
+          } else {
+            circle.style.transform = 'scale(0.92)';
+            circle.style.opacity = '0.78';
+          }
+        }
+
+        document.getElementById('breath-phase-label').textContent =
+          b.status === 'completed' ? 'Done' : phase.label;
+        document.getElementById('breath-seconds-left').textContent =
+          b.status === 'completed' ? '✓' : b.secondsLeft + 's';
+
+        // Progress
+        const totalSteps = pattern.cyclesTarget * pattern.phases.length;
+        const completedSteps =
+          b.status === 'completed' ? totalSteps : b.cycleIndex * pattern.phases.length + b.phaseIndex;
+        const pct = Math.min(100, Math.round((completedSteps / totalSteps) * 100));
+
+        document.getElementById('breath-cycle-text').textContent =
+          b.status === 'completed'
+            ? 'Session complete — take your time.'
+            : 'Cycle ' + Math.min(b.cycleIndex + 1, pattern.cyclesTarget) + ' of ' + pattern.cyclesTarget;
+        document.getElementById('breath-progress-text').textContent = pct + '%';
+        document.getElementById('breath-progress-bar').style.width = pct + '%';
+
+        // Primary button
+        const primaryLabel = document.getElementById('breath-primary-label');
+        if (b.status === 'idle') primaryLabel.textContent = 'Start';
+        else if (b.status === 'completed') primaryLabel.textContent = 'Start again';
+        else if (b.status === 'running') primaryLabel.textContent = 'Pause';
+        else primaryLabel.textContent = 'Resume';
+
+        document.getElementById('reduced-motion-note').classList.toggle('hidden', !state.reducedMotion);
+      }
+
+      function stopBreathingInterval() {
+        if (state.breath.intervalId !== null) {
+          window.clearInterval(state.breath.intervalId);
+          state.breath.intervalId = null;
+        }
+      }
+
+      function resetBreathingTimer() {
+        stopBreathingInterval();
+        const pattern = getCurrentPattern();
+        state.breath.status = 'idle';
+        state.breath.phaseIndex = 0;
+        state.breath.cycleIndex = 0;
+        state.breath.secondsLeft = pattern.phases[0].duration;
+        state.breath.phaseStartMs = null;
+        state.breath.elapsedBeforePauseMs = 0;
+        renderBreathingTimer();
+      }
+
+      function startBreathingTimer() {
+        state.audio.unlock();
+        stopBreathingInterval();
+        const pattern = getCurrentPattern();
+        const firstPhase = pattern.phases[0];
+        state.breath.status = 'running';
+        state.breath.phaseIndex = 0;
+        state.breath.cycleIndex = 0;
+        state.breath.secondsLeft = firstPhase.duration;
+        state.breath.elapsedBeforePauseMs = 0;
+        state.breath.phaseStartMs = performance.now();
+        state.audio.playPhaseChime(firstPhase.label, state.preferences.muted);
+        renderBreathingTimer();
+
+        state.breath.intervalId = window.setInterval(() => {
+          const b = state.breath;
+          if (b.status !== 'running') return;
+          const currentPhase = pattern.phases[b.phaseIndex];
+          const now = performance.now();
+          const elapsedSec = (b.elapsedBeforePauseMs + (now - b.phaseStartMs)) / 1000;
+          const remaining = Math.max(0, Math.ceil(currentPhase.duration - elapsedSec));
+          b.secondsLeft = remaining;
+
+          if (elapsedSec >= currentPhase.duration) {
+            b.elapsedBeforePauseMs = 0;
+            b.phaseStartMs = now;
+
+            const nextPhaseIdx = b.phaseIndex + 1;
+            if (nextPhaseIdx < pattern.phases.length) {
+              b.phaseIndex = nextPhaseIdx;
+              const nextPhase = pattern.phases[nextPhaseIdx];
+              b.secondsLeft = nextPhase.duration;
+              state.audio.playPhaseChime(nextPhase.label, state.preferences.muted);
+            } else {
+              const nextCycle = b.cycleIndex + 1;
+              if (nextCycle >= pattern.cyclesTarget) {
+                b.cycleIndex = nextCycle;
+                b.status = 'completed';
+                stopBreathingInterval();
+              } else {
+                b.cycleIndex = nextCycle;
+                b.phaseIndex = 0;
+                const first = pattern.phases[0];
+                b.secondsLeft = first.duration;
+                state.audio.playPhaseChime(first.label, state.preferences.muted);
+              }
+            }
+          }
+
+          renderBreathingTimer();
+        }, 100);
+      }
+
+      /* ======================================================================
+       * 6. EVENT WIRING & INITIALIZATION
+       * ==================================================================== */
+
+      document.getElementById('next-note-btn').addEventListener('click', drawNextNote);
+
+      document.getElementById('favorite-note-btn').addEventListener('click', () => {
+        const deckInfo = ensureDeckState(state.activeFilter);
+        const id = deckInfo.note.id;
+        const exists = state.favorites.includes(id);
+        state.favorites = exists
+          ? state.favorites.filter((item) => item !== id)
+          : state.favorites.concat(id);
+        writeStorage(STORAGE_KEYS.favorites, state.favorites);
+        renderNotePuller();
+        if (!exists) {
+          const wrap = document.getElementById('favorite-heart-wrap');
+          wrap.classList.remove('heart-pop');
+          void wrap.offsetWidth;
+          wrap.classList.add('heart-pop');
+        }
+      });
+
+      document.getElementById('copy-note-btn').addEventListener('click', async () => {
+        const deckInfo = ensureDeckState(state.activeFilter);
+        const note = deckInfo.note;
+        const formatted = formatNoteForCopy(note, state.personalNotes[note.id] || '');
+        const res = await copyTextWithFallback(formatted);
+        const label = document.getElementById('copy-btn-label');
+        const copyBtn = document.getElementById('copy-note-btn');
+
+        if (res.ok) {
+          label.textContent = 'Copied';
+          copyBtn.className =
+            'comfort-btn px-3.5 text-sm border bg-[#9BAF98]/25 border-[#9BAF98] text-[#3C523A]';
+          window.setTimeout(() => {
+            label.textContent = 'Copy Note';
+            copyBtn.className =
+              'comfort-btn px-3.5 text-sm border bg-[#FFF9F0] border-[#E5D8C5] text-[#514039] hover:border-[#514039]/40';
+          }, 2000);
+        } else {
+          const box = document.getElementById('manual-copy-box');
+          const ta = document.getElementById('manual-copy-textarea');
+          ta.value = formatted;
+          box.classList.remove('hidden');
+          ta.focus();
+          ta.select();
+        }
+      });
+
+      document.getElementById('dismiss-manual-copy-btn').addEventListener('click', () => {
+        document.getElementById('manual-copy-box').classList.add('hidden');
+      });
+
+      document.getElementById('open-favorites-btn').addEventListener('click', () => {
+        renderFavoritesDrawer();
+        document.getElementById('favorites-drawer').classList.remove('hidden');
+      });
+
+      document.getElementById('view-in-saved-btn').addEventListener('click', () => {
+        renderFavoritesDrawer();
+        document.getElementById('favorites-drawer').classList.remove('hidden');
+      });
+
+      document.getElementById('close-favorites-btn').addEventListener('click', () => {
+        document.getElementById('favorites-drawer').classList.add('hidden');
+      });
+
+      document.getElementById('favorites-drawer').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+          e.currentTarget.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('mute-toggle-btn').addEventListener('click', () => {
+        const nextMuted = !state.preferences.muted;
+        if (!nextMuted) state.audio.unlock();
+        state.preferences.muted = nextMuted;
+        writeStorage(STORAGE_KEYS.preferences, state.preferences);
+        renderBreathingTimer();
+      });
+
+      document.getElementById('breath-primary-btn').addEventListener('click', () => {
+        const status = state.breath.status;
+        if (status === 'idle' || status === 'completed') {
+          startBreathingTimer();
+        } else if (status === 'running') {
+          state.breath.elapsedBeforePauseMs += performance.now() - state.breath.phaseStartMs;
+          state.breath.phaseStartMs = null;
+          state.breath.status = 'paused';
+          stopBreathingInterval();
+          renderBreathingTimer();
+        } else {
+          state.audio.unlock();
+          state.breath.phaseStartMs = performance.now();
+          state.breath.status = 'running';
+          renderBreathingTimer();
+          startBreathingTimer();
+        }
+      });
+
+      document.getElementById('breath-reset-btn').addEventListener('click', resetBreathingTimer);
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const onChange = () => {
+          state.reducedMotion = mq.matches;
+          renderBreathingTimer();
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+      }
+
+      // Initial render
+      renderNotePuller();
+      renderBreathingTimer();
+    })();
+  </script>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:99999;pointer-events:none;background:#e9dccb;animation:olw 1.1s ease forwards"></div><style>@keyframes olw{to{opacity:0;visibility:hidden}}</style>
+</body>
+</html>
