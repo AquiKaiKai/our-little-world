@@ -1487,7 +1487,7 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = isHighlighted ? theme.reticle : theme.labelMuted;
             ctx.globalAlpha = isHighlighted ? 0.78 : (State.selectedStarId ? 0.22 : 0.42);
-            ctx.fillText(`${c.roman}. ${c.name.toUpperCase()}`, pc.x, pc.y - 108 * Camera.zoom * 0.45);
+            ctx.fillText(`${c.name.toUpperCase()}`, pc.x, pc.y - 108 * Camera.zoom * 0.45);
             ctx.globalAlpha = 1;
           }
         }
@@ -1782,7 +1782,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'menu-item';
-            btn.innerHTML = `<span class="menu-item-title">${c.roman}. ${c.name}</span><span class="menu-item-sub">${c.subtitle}</span>`;
+            btn.innerHTML = `<span class="menu-item-title">${c.name}</span><span class="menu-item-sub">${c.subtitle}</span>`;
             btn.addEventListener('click', () => {
               this.closeMemory();
               this.toggleMenu(false);
@@ -1846,7 +1846,7 @@
           State.selectedStarId = star.id;
           this.toggleMenu(false);
 
-          this.els.memConstellation.textContent = `${constellation.roman}. ${constellation.name}`;
+          this.els.memConstellation.textContent = `${constellation.name}`;
           this.els.memDesignation.textContent = star.designation;
           this.els.memPlate.style.background = star.plateGradient;
           this.els.memPlateCoords.textContent = `${star.ra} / ${star.dec}`;
@@ -1992,6 +1992,8 @@
         requestAnimationFrame(animate);
       }
 
+      window.OLW = { Constellations, Camera, StarsData, StarMap, ConstellationMap, UI, State };
+
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
       } else {
@@ -2000,5 +2002,7 @@
     })();
   </script>
 <div aria-hidden="true" style="position:fixed;inset:0;z-index:99999;pointer-events:none;background:#070b1f;animation:olw 1.1s ease forwards"></div><style>@keyframes olw{to{opacity:0;visibility:hidden}}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="memories.js"></script>
 </body>
 </html>
