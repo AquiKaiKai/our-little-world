@@ -6,7 +6,9 @@ def build(src,out,c,anchor,html,before=False):
     s=open(U+src,encoding='utf-8').read()
     i=s.index(anchor,s.index('<body')); i+=0 if before else len(anchor)
     s=s[:i]+'\n'+html+s[i:]
-    j=s.rindex('</body>'); s=s[:j]+veil(c)+s[j:]
+    j=s.rindex('</body>')
+    player_tag='<script src="player.js"></script>'
+    s=s[:j]+veil(c)+(('\n'+player_tag) if player_tag not in s else '')+s[j:]
     open('worlds/'+out,'w',encoding='utf-8').write(s)
 build('12_Capsules_of_Us.html','capsules.html','#f0dfc2','<div id="fairy-lights"',link(pill+'position:absolute;top:12px;left:12px;z-index:30'),True)
 a='<header class="pt-9 pb-7 sm:pt-12 sm:pb-9 border-b border-[#E5D8C5]">'

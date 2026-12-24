@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html la<span ...>NO.12 · ガチャ</span>g="en">
+<html></html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -346,18 +346,89 @@
     // 1. CENTRALIZED CAPSULE DATA
     // ==========================================
     const CAPSULES = [
-      { id: 1, number: '01', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'The Way You Smile', caption: 'My favorite view, every single day.', dateLabel: 'Note No. 01 · Little Things', rotation: '-1.5deg', tapeColor: 'rgba(155, 175, 152, 0.55)', icon: 'smile', message: 'There is this tiny pause right before you laugh when your eyes crinkle first and you already know what you’re about to say is funny. Every single time I catch it, my whole day gets lighter. Please never stop smiling like that—it is genuinely my favorite sight in the world.' },
-      { id: 2, number: '02', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'Our Quiet Moments', caption: 'Comfortable silence is a rare magic.', dateLabel: 'Note No. 02 · Little Things', rotation: '1.2deg', tapeColor: 'rgba(212, 173, 105, 0.45)', icon: 'heart', message: 'Some of my favorite memories with you aren’t even big events. They’re the quiet in-betweens—sitting next to each other, scrolling on our phones, sharing silence that never feels heavy. Being with you feels like coming home to a warm cup of tea on a rainy evening.' },
-      { id: 3, number: '03', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'Something Adorable', caption: 'Never lose that sparkle.', dateLabel: 'Note No. 03 · Little Things', rotation: '-1deg', tapeColor: 'rgba(168, 185, 201, 0.55)', icon: 'sparkles', message: 'I love how genuinely excited you get over the little things—a good song playing out of nowhere, a cute dog walking by, or finding the exact snack you were craving. Watching you light up over simple joys makes me fall for you a little more every week.' },
-      { id: 4, number: '04', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'A Little Compliment', caption: 'Reminder: you are doing wonderfully.', dateLabel: 'Note No. 04 · Little Things', rotation: '1.6deg', tapeColor: 'rgba(217, 155, 166, 0.5)', icon: 'star', message: 'You are so much kinder, stronger, and more thoughtful than you give yourself credit for. The way you check in on the people you love and carry yourself with grace doesn’t go unnoticed. I am so endlessly proud to be yours.' },
-      { id: 5, number: '05', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'What I Noticed First', caption: 'Everything just clicked.', dateLabel: 'Note No. 05 · Little Things', rotation: '-1.8deg', tapeColor: 'rgba(155, 175, 152, 0.55)', icon: 'heart', message: 'When we first started talking, I noticed how easy everything felt. Conversations flowed without trying, jokes landed naturally, and somehow I found myself looking forward to every single notification with your name on it. I knew pretty quickly you were special.' },
-      { id: 6, number: '06', category: 'little_things', categoryLabel: 'Little Things', colorTop: '#D99BA6', colorBottom: '#FFF9F0', title: 'Never Change This', caption: 'Just as you are, always.', dateLabel: 'Note No. 06 · Little Things', rotation: '1.1deg', tapeColor: 'rgba(212, 173, 105, 0.45)', icon: 'sparkles', message: 'Never change your honesty, your warmth, and the way you love with your whole heart. Whatever this next year brings, I hope you always stay this wonderfully, unmistakably you—and I hope I get to be right beside you for all of it.' },
-      { id: 7, number: '07', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Iced Coffee Delivery', ticketNo: 'NO. 001', dateLabel: 'Redeemable Anytime', icon: 'coffee', message: 'Valid for one surprise or on-demand iced coffee (or matcha!) delivery—your exact order, zero questions asked, delivered with a smile.' },
-      { id: 8, number: '08', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Movie Night — Zero Veto', ticketNo: 'NO. 002', dateLabel: 'Good for 1 Cozy Night', icon: 'film', message: 'Complete control over tonight’s watchlist. No vetoes, no endless scrolling debates—just your pick, cozy blankets, and snacks on me.' },
-      { id: 9, number: '09', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Late-Night Food Run', ticketNo: 'NO. 003', dateLabel: 'Valid After 9:00 PM', icon: 'utensils', message: 'Whenever the late-night cravings hit—fries, ramen, dessert, or drive-thru—cash this in and we’ll make a spontaneous mini adventure out of it.' },
-      { id: 10, number: '10', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'Free Back Massage', ticketNo: 'NO. 004', dateLabel: 'No Expiration Date', icon: 'heart', message: 'Redeem for 20 minutes of uninterrupted shoulder and back massage after a stressful day. Calming playlist included upon request.' },
-      { id: 11, number: '11', category: 'future_firsts', categoryLabel: 'Future Firsts', colorTop: '#D4AD69', colorBottom: '#FFF9F0', title: 'A Surprise Date', ticketNo: 'NO. 005', dateLabel: 'Planned With Love', icon: 'calendar', message: 'One fully planned surprise date from start to finish. All you have to do is show up, hold my hand, and enjoy the day together.' },
-      { id: 12, number: '12', category: 'special', categoryLabel: 'Dec 12 Special', colorTop: '#A94752', colorBottom: '#D4AD69', title: 'Our First Christmas Together', dateLabel: 'December 12 · First Christmas', icon: 'mail', signature: 'With all my heart, always.', message: 'My dearest love,\n\nDecember 12 will always be one of my favorite dates on the calendar—the day "you and me" officially became "us."\n\nSpending our first Christmas together feels a little surreal in the best way. Out of all the people in this big, noisy world, I’m so grateful that our paths crossed and that I get to share the warmth of this season with you.\n\nThank you for your laughter, your patience, your kindness, and all the tiny moments you probably don’t even realize mean so much to me. You’ve turned ordinary days into memories I already know I’ll want to keep forever.\n\nThis little gachapon machine holds twelve small pieces of how I feel about you—some memories, some promises, and a lot of love. Here’s to our first Christmas together, and to all the firsts still waiting for us.\n\nMerry Christmas, my love. Always yours.' }
+      { id: 1, number: '01', category: 'little_things', categoryLabel: 'A little reminder', colorTop: '#e8b7bd', colorBottom: '#FFF9F0', title: "I'm glad it's you", caption: 'A little reminder', dateLabel: 'December 12', rotation: '-1.5deg', tapeColor: 'rgba(155, 175, 152, 0.55)', icon: '♡', message: `I know we haven't been together for very long, but I'm genuinely glad that it's you.
+
+Out of all the people I could've met, somehow I got to know you. And now I get to call you mine.
+
+I don't know how everything will unfold, but I'm really happy we get to find out together.` },
+      { id: 2, number: '02', category: 'little_things', categoryLabel: 'Something I want you to know', colorTop: '#d9c2df', colorBottom: '#FFF9F0', title: 'You make my days better', caption: 'Something I want you to know', dateLabel: 'Just because', rotation: '1.2deg', tapeColor: 'rgba(212, 173, 105, 0.45)', icon: '✧', message: `You probably don't even realize how much a simple message from you can change my mood.
+
+Sometimes I catch myself smiling at my screen because of something you said. It's a little embarrassing, honestly.
+
+But I wouldn't have it any other way. I like having you in my day.` },
+      { id: 3, number: '03', category: 'little_things', categoryLabel: 'A little confession', colorTop: '#e7c5aa', colorBottom: '#FFF9F0', title: 'I look forward to you', caption: 'A little confession', dateLabel: 'With love', rotation: '-1deg', tapeColor: 'rgba(168, 185, 201, 0.55)', icon: '♡', message: `I look forward to talking to you. Even on ordinary days, knowing I'll get to hear from you gives me something to look forward to.
+
+I like learning the little things about you, hearing about your day, and discovering more of the person you are.
+
+I hope we never get tired of doing those little things.` },
+      { id: 4, number: '04', category: 'little_things', categoryLabel: 'For the future', colorTop: '#c5d2e6', colorBottom: '#FFF9F0', title: 'One day, hopefully', caption: 'For the future', dateLabel: 'Someday', rotation: '1.6deg', tapeColor: 'rgba(217, 155, 166, 0.5)', icon: '☆', message: `One day, I hope we won't have to settle for screens and messages.
+
+I want to experience the little things with you in person. The ordinary conversations, the random laughs, and even the quiet moments when we don't really need to say anything.
+
+No pressure to rush anything. I just really look forward to that day.` },
+      { id: 5, number: '05', category: 'little_things', categoryLabel: 'A gentle reminder', colorTop: '#c6d9d1', colorBottom: '#FFF9F0', title: "You don't have to be perfect", caption: 'A gentle reminder', dateLabel: 'Always remember', rotation: '-1.8deg', tapeColor: 'rgba(155, 175, 152, 0.55)', icon: '☁', message: `You don't have to be happy all the time around me.
+
+You can have bad days, be quiet, get tired, or not know what to say. You don't need to pretend everything is okay.
+
+I'm still getting to know you, and I want to know the real you. Not just the easy and happy parts. 
+I love every part of you and I'll always love you through the good and, through the ups and downs.` },
+      { id: 6, number: '06', category: 'little_things', categoryLabel: 'A little promise', colorTop: '#e5b9aa', colorBottom: '#FFF9F0', title: "Let's take our time", caption: 'A little promise', dateLabel: 'One step at a time', rotation: '1.1deg', tapeColor: 'rgba(212, 173, 105, 0.45)', icon: '♡', message: `I don't want us to feel like we have to figure everything out right away.
+
+We have so much left to learn about each other, and honestly, that's one of the things I look forward to.
+
+Let's take our time, communicate, be patient with each other, and enjoy what we're building.
+
+I'm happy to be here with you.
+
+I love you so much:3` },
+      { id: 7, number: '07', category: 'future_firsts', categoryLabel: 'Redeem anytime', colorTop: '#d8c5a8', colorBottom: '#FFF9F0', title: 'Your personal yap session', ticketNo: '001', dateLabel: 'No expiration', icon: '☏', message: `Feeling talkative? Have something on your mind? Or just want someone to listen?
+
+Redeem this for my undivided attention. You can tell me about your day, your random thoughts, your favorite things, or absolutely nothing important.
+
+I'm listening.
+
+Unlimited redeems btw:3` },
+      { id: 8, number: '08', category: 'future_firsts', categoryLabel: 'A little treat', colorTop: '#e8b7bd', colorBottom: '#FFF9F0', title: 'One extra-sweet message', ticketNo: '002', dateLabel: 'Redeem whenever', icon: '♡', message: `Having one of those days when you need a little extra affection?
+
+Redeem this for an unnecessarily sweet message from me.
+
+Side effects may include smiling at your phone and getting a little shy.` },
+      { id: 9, number: '09', category: 'future_firsts', categoryLabel: 'For difficult days', colorTop: '#c6d9d1', colorBottom: '#FFF9F0', title: 'Your safe space', ticketNo: '003', dateLabel: 'Whenever you need', icon: '☁', message: `If things get overwhelming, you can come talk to me.
+
+No need to organize your thoughts or find the perfect words. You can vent, ramble, or just tell me that today wasn't great.
+
+I'll do my best to understand and be here for you.` },
+      { id: 10, number: '10', category: 'future_firsts', categoryLabel: 'A future plan', colorTop: '#d9c2df', colorBottom: '#FFF9F0', title: 'A date, someday', ticketNo: '004', dateLabel: 'For when the day comes', icon: '✧', message: `This one's for the day we finally get to see each other.
+
+You get to pick what we do. It could be something exciting or something as simple as getting food and spending time together.
+
+I just want us to have that day.` },
+      { id: 11, number: '11', category: 'future_firsts', categoryLabel: 'A tiny challenge', colorTop: '#c5d2e6', colorBottom: '#FFF9F0', title: 'Tell me something new', ticketNo: '005', dateLabel: 'Anytime', icon: '☆', message: `Your mission, should you choose to accept it:
+
+Tell me something about yourself that I don't know yet.
+
+It can be a random fact, an embarrassing story, a childhood memory, or something you've never really told anyone.
+
+I want to keep discovering new things about you.` },
+      { id: 12, number: '12', category: 'special', categoryLabel: 'A Christmas letter', colorTop: '#d9c2df', colorBottom: '#D4AD69', title: 'My favorite unexpected gift', dateLabel: 'Christmas 2026', icon: '❄', signature: 'Yours, Iysh', message: `Merry Christmas, Mahal ko! ♡
+
+It's funny how someone can become such a lovely part of your life in such a short amount of time.
+
+We only started this little relationship on December 12, and we haven't even had the chance to meet in person yet. But even so, I'm really happy that I get to spend this Christmas knowing you.
+
+I know we still have so much to learn about each other. There will be more conversations, more random moments, probably a few misunderstandings, and hopefully a lot of reasons to smile.
+
+I don't want to make this sound like some grand promise about forever. I just want you to know that I genuinely want to make this work, one day at a time.
+
+I hope your Christmas is warm, peaceful, and full of the things that make you happy.
+
+And hopefully, someday, we get to spend one together in person.
+
+For now, here's a little something from me to you.
+
+I'm really glad I met you. I love you so much! Always:3
+
+Merry Christmas. ❤️` }
     ];
 
     const GLOBE_SLOTS = [
@@ -558,6 +629,13 @@
     // ==========================================
     // 5. RENDERING
     // ==========================================
+    function capsuleIconMarkup(icon, sizeClass = 'w-4 h-4') {
+      if (/[^\\x00-\\x7F]/.test(icon)) {
+        return `<span class="${sizeClass} inline-flex items-center justify-center leading-none">${icon}</span>`;
+      }
+      return `<i data-lucide="${icon}" class="${sizeClass}"></i>`;
+    }
+
     function render() {
       const introEl = document.getElementById('intro-screen');
       const mainEl = document.getElementById('main-screen');
@@ -600,7 +678,7 @@
           <button type="button" ${unlocked ? `data-open-card="${cap.id}"` : 'disabled'} class="relative flex flex-col items-center justify-center rounded-2xl p-3 text-center border transition ${unlocked ? 'bg-[#F8F1E7] border-[#D4AD69]/70 shadow-sm hover:-translate-y-0.5 cursor-pointer' : 'bg-[#F8F1E7]/50 border-dashed border-[#514039]/20 opacity-70 cursor-default'}">
             ${unlocked && claimed ? '<span class="absolute top-1.5 right-1.5 rounded bg-[#9BAF98] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#FFF9F0]">CLAIMED</span>' : ''}
             <div class="w-11 h-11 rounded-full border border-[#514039]/20 flex items-center justify-center mb-2 overflow-hidden relative">
-              ${unlocked ? `<div class="absolute inset-x-0 top-0 h-1/2" style="background:${cap.colorTop}"></div><div class="absolute inset-x-0 bottom-0 h-1/2" style="background:${cap.colorBottom}"></div><i data-lucide="${cap.icon}" class="relative z-10 w-4 h-4 text-[#514039]"></i>` : '<div class="w-full h-full bg-[#514039]/10 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4 text-[#514039]/45"></i></div>'}
+              ${unlocked ? `<div class="absolute inset-x-0 top-0 h-1/2" style="background:${cap.colorTop}"></div><div class="absolute inset-x-0 bottom-0 h-1/2" style="background:${cap.colorBottom}"></div><span class="relative z-10 text-[#514039]">${capsuleIconMarkup(cap.icon)}</span>` : '<div class="w-full h-full bg-[#514039]/10 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4 text-[#514039]/45"></i></div>'}
             </div>
             <span class="font-mono text-[10px] text-[#514039]/60">#${cap.number}</span>
             <span class="mt-0.5 text-[11px] font-semibold text-[#514039] leading-tight line-clamp-2">${unlocked ? cap.title : cap.id === 12 ? 'Secret' : 'Locked'}</span>
@@ -627,7 +705,7 @@
           <div class="relative rounded-2xl bg-[#FFF9F0] p-6 sm:p-7 border border-[#D99BA6]/45 shadow-2xl" style="transform:rotate(${cap.rotation})">
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 rounded-sm -rotate-2 shadow-sm" style="background:${cap.tapeColor}"></div>
             <div class="flex items-center justify-between mb-4 pt-1">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#D99BA6]/20 px-3 py-1 font-mono text-[11px] font-medium text-[#A94752]"><i data-lucide="${cap.icon}" class="w-3.5 h-3.5"></i>${cap.categoryLabel}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#D99BA6]/20 px-3 py-1 font-mono text-[11px] font-medium text-[#A94752]">${capsuleIconMarkup(cap.icon, 'w-3.5 h-3.5')}${cap.categoryLabel}</span>
               <span class="font-mono text-xs text-[#514039]/60">#${cap.number}</span>
             </div>
             <div class="mb-5 rounded-xl bg-[#F8F1E7] border border-[#514039]/10 p-5 text-center">
@@ -889,5 +967,6 @@
     render();
   </script>
 <div aria-hidden="true" style="position:fixed;inset:0;z-index:99999;pointer-events:none;background:#f0dfc2;animation:olw 1.1s ease forwards"></div><style>@keyframes olw{to{opacity:0;visibility:hidden}}</style>
+<script src="player.js"></script>
 </body>
 </html>

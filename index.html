@@ -54,4 +54,6 @@ function stars(){const c=$('canvas'),x=c.getContext('2d'),W=c.width=c.offsetWidt
 const g=x.createRadialGradient(W*.6,H*.35,0,W*.6,H*.35,W*.8);g.addColorStop(0,'#5a3f8c99');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);
 for(let i=0;i<260;i++){x.fillStyle=`rgba(235,240,255,${Math.random()})`;x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()**3*3+.5,0,7);x.fill()}}
 show();
-</script></body></html>
+</script>
+<script src="worlds/player.js"></script>
+</body></html>
